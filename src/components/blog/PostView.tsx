@@ -35,7 +35,7 @@ export function PostView() {
   const faqs = post?.seo?.faqs ?? [];
 
   return (
-    <article className="shell max-w-3xl pt-32 pb-20 md:pt-40">
+    <article className="shell pt-32 pb-20 md:pt-40">
       {!post && (
         <>
           <Link href="/blog" className="text-sm text-accent">← All blogs</Link>
