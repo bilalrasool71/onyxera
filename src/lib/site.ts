@@ -87,6 +87,7 @@ export const primaryOffice = site.offices[0];
 export const mainNav = [
   { label: "Services", href: "/services" },
   { label: "Our Portfolio", href: "/our-portfolio" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

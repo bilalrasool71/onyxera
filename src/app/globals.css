@@ -1230,3 +1230,64 @@
 .grecaptcha-badge {
   visibility: hidden;
 }
+
+/* ---------- Blog ---------- */
+@layer components {
+  .blog-field {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--fg);
+    padding: 0.7rem 1rem;
+    font-size: 0.9375rem;
+  }
+  /* Category tabs on the public blog page: a line under the chosen one. */
+  .blog-tab {
+    flex: none;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    padding-block: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+  .blog-tab:hover,
+  .blog-tab[aria-pressed="true"] {
+    color: var(--accent);
+  }
+  .blog-tab[aria-pressed="true"] {
+    border-bottom-color: var(--accent);
+  }
+
+  .blog-chip {
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.8125rem;
+    color: var(--fg-muted);
+  }
+  .blog-chip[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .post-body { line-height: 1.75; color: var(--fg-muted); overflow-wrap: break-word; }
+  .post-body > * + * { margin-top: 1rem; }
+  .post-body h2 { font-size: 1.6rem; color: var(--fg); margin-top: 2rem; }
+  .post-body h3 { font-size: 1.25rem; color: var(--fg); margin-top: 1.5rem; }
+  .post-body ul { list-style: disc; padding-left: 1.5rem; }
+  .post-body ol { list-style: decimal; padding-left: 1.5rem; }
+  .post-body a { color: var(--accent); text-decoration: underline; }
+  .post-body img { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+}
+
+@layer components {
+  /* Dashboard and login: buttons with softly rounded corners, not pills. */
+  .blog-admin .btn { border-radius: var(--radius-sm); }
+  /* The editor and FAQ answers can hold tables and quotes. */
+  .post-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+  .post-body th, .post-body td { border: 1px solid var(--line-strong); padding: 0.5rem 0.75rem; text-align: left; }
+  .post-body blockquote { border-left: 4px solid var(--accent); padding-left: 1rem; font-style: italic; }
+}

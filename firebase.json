@@ -49,6 +49,9 @@
         ]
       }
     ],
+    "rewrites": [
+      { "source": "/blog/**", "destination": "/blog/view.html" }
+    ],
     "redirects": [
       {
         "source": "/seo-platform",

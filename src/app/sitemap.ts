@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/digital-marketing-services",
     "/seo-services",
     "/our-portfolio",
+    "/blog",
     "/about",
     "/contact",
     "/privacy-policy",

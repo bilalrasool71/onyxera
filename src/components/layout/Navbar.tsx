@@ -29,7 +29,7 @@ import { cn, numberWord } from "@/lib/utils";
    soft blue tint and blue text — no outline, so it never competes with the
    blue "Start a project" CTA sitting next to it. */
 const NAV_PILL =
-  "flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300";
+  "flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap xl:px-4 transition-colors duration-300";
 const NAV_ACTIVE = "bg-blue-400/12 text-accent";
 const NAV_IDLE = "text-fg-body hover:bg-glass hover:text-fg";
 
