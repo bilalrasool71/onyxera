@@ -35,11 +35,20 @@ export function PostView() {
   const faqs = post?.seo?.faqs ?? [];
 
   return (
-    <article className="shell pt-32 pb-20 md:pt-40">
+    /* min-h keeps the footer below the screen until the post has loaded, so
+       nothing jumps when it appears. */
+    <article className="shell min-h-[120svh] pt-32 pb-20 md:pt-40">
       {!post && (
         <>
-          <Link href="/blog" className="text-sm text-accent">← All blogs</Link>
+          <Link href="/blog" className="text-sm text-(--accent-text)">← All blogs</Link>
           <p role="status" className="mt-8 text-fg-muted">{error || "Loading…"}</p>
+          {!error && (
+            <div aria-hidden="true" className="mt-6 animate-pulse space-y-4">
+              <div className="h-12 w-4/5 rounded bg-glass-strong" />
+              <div className="h-4 w-1/3 rounded bg-glass-strong" />
+              <div className="aspect-[1200/628] w-full rounded-md bg-glass-strong" />
+            </div>
+          )}
         </>
       )}
       {post && (
@@ -70,7 +79,15 @@ export function PostView() {
           </p>
           {post.coverImage && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={post.coverImage} alt={post.title} className="mt-8 w-full rounded-md" />
+            <img
+              src={post.coverImage}
+              alt={post.title}
+              width={1200}
+              height={628}
+              fetchPriority="high"
+              decoding="async"
+              className="mt-8 aspect-[1200/628] w-full rounded-md object-cover"
+            />
           )}
           {/* The backend cleans this HTML before it is stored. */}
           <div className="post-body mt-8" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
@@ -91,7 +108,7 @@ export function PostView() {
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-line py-6">
             <ShareBar title={post.title} />
-            <Link href="/blog" className="text-sm text-accent">← All blogs</Link>
+            <Link href="/blog" className="text-sm text-(--accent-text)">← All blogs</Link>
           </div>
 
           {more.length > 0 && (
@@ -100,7 +117,7 @@ export function PostView() {
               <ul className="card mt-5 divide-y divide-line">
                 {more.map((p) => (
                   <li key={p.postId} className="p-5">
-                    <a href={postPath(p)} className="text-lg text-fg hover:text-accent">{p.title}</a>
+                    <a href={postPath(p)} className="text-lg text-fg hover:text-(--accent-text)">{p.title}</a>
                     <p className="mt-1 line-clamp-2 text-sm text-fg-faint">{p.excerpt}</p>
                   </li>
                 ))}

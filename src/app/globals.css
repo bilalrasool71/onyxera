@@ -239,6 +239,8 @@
   --accent-strong: var(--color-blue-300);
   --accent-icon: var(--color-blue-400);
   --accent-quiet: var(--color-blue-500);
+  /* Blue for small text and links: light enough on navy, dark enough on white. */
+  --accent-text: var(--color-blue-300);
 
   /* Primary CTA: brand blue on navy, with navy type on top.
      Brief: "Remove gradient" + "Start a conversion: brand guideline blue".
@@ -350,6 +352,7 @@
   --accent-strong: var(--color-blue-500);
   --accent-icon: var(--color-blue-400);
   --accent-quiet: var(--color-blue-500);
+  --accent-text: var(--color-blue-600);
 
   --btn-fill: linear-gradient(var(--color-blue-400), var(--color-blue-400));
   --btn-fill-hover: linear-gradient(var(--color-blue-500), var(--color-blue-500));
@@ -432,6 +435,7 @@
     --accent-strong: var(--color-blue-500);
     --accent-icon: var(--color-blue-400);
     --accent-quiet: var(--color-blue-500);
+    --accent-text: var(--color-blue-600);
 
     --btn-fill: linear-gradient(var(--color-blue-400), var(--color-blue-400));
     --btn-fill-hover: linear-gradient(var(--color-blue-500), var(--color-blue-500));
@@ -1256,7 +1260,7 @@
   }
   .blog-tab:hover,
   .blog-tab[aria-pressed="true"] {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .blog-tab[aria-pressed="true"] {
     border-bottom-color: var(--accent);
@@ -1279,7 +1283,7 @@
   .post-body h3 { font-size: 1.25rem; color: var(--fg); margin-top: 1.5rem; }
   .post-body ul { list-style: disc; padding-left: 1.5rem; }
   .post-body ol { list-style: decimal; padding-left: 1.5rem; }
-  .post-body a { color: var(--accent); text-decoration: underline; }
+  .post-body a { color: var(--accent-text); text-decoration: underline; }
   .post-body img { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
 }
 

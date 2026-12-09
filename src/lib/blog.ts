@@ -9,10 +9,19 @@ import { site } from "@/lib/site";
 export type PublicPost = PostListItem;
 export type Paged<T> = { items: T[]; page: number; totalPages: number };
 
+declare global {
+  interface Window {
+    __post?: { url: string; res: Promise<Response> };
+  }
+}
+
 async function get<T>(path: string): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${API_URL}${path}`);
+    /* A request the page already started (see app/blog/view/page.tsx). */
+    const early = typeof window !== "undefined" ? window.__post : undefined;
+    if (early && early.url === `${API_URL}${path}`) window.__post = undefined;
+    res = await (early && early.url === `${API_URL}${path}` ? early.res : fetch(`${API_URL}${path}`));
   } catch {
     throw new Error("Could not reach the server. Please try again.");
   }
@@ -31,10 +40,15 @@ export function listPosts(page: number, category = "") {
   return get<Paged<PublicPost>>(`/api/posts?${q}`);
 }
 
-/** siteUrl and path make the backend send full links in its SEO data. */
-export function getPost(slug: string) {
+/** The post's address on the API. siteUrl and path make the backend send full
+    links in its SEO data. */
+export function postUrl(slug: string) {
   const q = new URLSearchParams({ siteUrl: site.url, path: "/blog" });
-  return get<Post>(`/api/posts/by-slug/${SITE_NAME}/${encodeURIComponent(slug)}?${q}`);
+  return `${API_URL}/api/posts/by-slug/${SITE_NAME}/${encodeURIComponent(slug)}?${q}`;
+}
+
+export function getPost(slug: string) {
+  return get<Post>(postUrl(slug).slice(API_URL.length));
 }
 
 export function listCategories() {

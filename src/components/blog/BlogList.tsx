@@ -76,7 +76,7 @@ export function BlogList() {
                 </div>
               )}
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-bold tracking-wide text-accent uppercase">
+                <p className="text-xs font-bold tracking-wide text-(--accent-text) uppercase">
                   {formatDate(p.publishedAt ?? p.createdAt)}
                   {p.category && ` · ${p.category.name}`}
                 </p>
