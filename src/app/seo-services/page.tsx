@@ -457,25 +457,29 @@ export default function SeoPlatformPage() {
       {/* ---------------- intro ----------------
           The brief places this paragraph after the hero and before The
           Challenge, and links its first mention of "SEO services" to the
-          portfolio. */}
+          portfolio.
+          Later SEO review: the keyword itself is plain text now, and the
+          link sits at the end under a label that says where it goes. */}
       <section className="bg-white pt-12 pb-2 md:pt-14">
         <div className="shell">
           <Reveal>
             <p className={`${P} max-w-4xl`}>
               Onyxera Tech provides{" "}
-              <Link
-                href="/our-portfolio"
-                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
-              >
-                SEO services
-              </Link>{" "}
+              SEO services{" "}
               designed to get your business found on Google, AI search platforms
               and local search. From technical SEO and content strategy to local
               SEO and AI SEO (GEO), our SEO services are built around real
               ranking data and measurable results not guesswork. Whether you
               need to fix technical issues, build authority, or optimise for how
               people search today, our SEO services turn visibility into
-              qualified leads and revenue.
+              qualified leads and revenue.{" "}
+              <Link
+                href="/our-portfolio"
+                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
+              >
+                View our client case studies
+              </Link>
+              .
             </p>
           </Reveal>
         </div>

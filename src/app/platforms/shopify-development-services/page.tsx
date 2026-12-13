@@ -349,24 +349,28 @@ export default function ShopifyPage() {
       {/* ---------------- intro ----------------
           The brief adds this paragraph, which the page did not have, and
           links its first mention of "Shopify development services" to the
-          portfolio. */}
+          portfolio.
+          Later SEO review: the keyword itself is plain text now, and the
+          link sits at the end under a label that says where it goes. */}
       <section className="bg-white pt-12 pb-2 md:pt-16">
         <div className="shell">
           <Reveal>
             <p className={`${P_LIGHT} max-w-4xl`}>
               Onyxera Tech provides{" "}
-              <Link
-                href="/our-portfolio"
-                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
-              >
-                Shopify development services
-              </Link>{" "}
+              Shopify development services{" "}
               covering everything from custom store design and theme development
               to app integration, SEO and ongoing performance optimisation.
               Whether you&rsquo;re launching a new store or fixing conversion
               issues on an existing one, our Shopify development services are
               built to turn visitors into customers not just make the store look
-              good.
+              good.{" "}
+              <Link
+                href="/our-portfolio"
+                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
+              >
+                View our client case studies
+              </Link>
+              .
             </p>
           </Reveal>
         </div>

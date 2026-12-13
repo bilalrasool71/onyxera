@@ -421,24 +421,28 @@ export default function FrappeErpnextPage() {
           The brief adds this paragraph because the page jumped straight from
           the hero to The Problem with no definition-style content, and asks
           for the first mention of "Frappe ERPNext" to link to the ERP
-          integration case study. */}
+          integration case study.
+          Later SEO review: the keyword itself is plain text now, and the
+          link sits at the end under a label that says where it goes. */}
       <section className="bg-white pt-12 pb-2 md:pt-14">
         <div className="shell">
           <Reveal>
             <p className={`${P} max-w-4xl`}>
-              <Link
-                href="/our-portfolio/erp-integration-automation"
-                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
-              >
-                Frappe ERPNext
-              </Link>{" "}
+              Frappe ERPNext{" "}
               is an open source business management platform that brings sales,
               inventory, accounting, manufacturing, HR and more into one
               connected system, without the per-user licensing costs common to
               commercial ERP platforms. As a Frappe ERPNext implementation
               partner, we configure the platform around your actual processes,
               connect it to the tools you already use, and support your team
-              through go-live and beyond.
+              through go-live and beyond.{" "}
+              <Link
+                href="/our-portfolio/erp-integration-automation"
+                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
+              >
+                See our ERP integration case study
+              </Link>
+              .
             </p>
           </Reveal>
         </div>

@@ -353,7 +353,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/our-portfoli
             it. Mutually exclusive strings, since cn() does not merge. */}
         <div
           className={cn(
-            "shell grid gap-5",
+            "shell grid grid-cols-1 gap-5",
             study.quote ? "lg:grid-cols-2" : "lg:grid-cols-1",
           )}
         >

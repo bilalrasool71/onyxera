@@ -135,14 +135,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Google Tag Manager, in the head as the container snippet requires. */}
+        {/* Google Tag Manager. The container (GA4 and the Facebook Pixel) is
+            fetched on the visitor's first move or after ten seconds, the same
+            rule as GA4 at the foot of this file: loaded at once, its tags held
+            the main thread while the page was starting (Total Blocking Time). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_CONTAINER_ID}');`,
+            __html: `(function(w,d,i){var done=false,events=['scroll','pointerdown','keydown','touchstart'];
+w.dataLayer=w.dataLayer||[];
+function load(){if(done)return;done=true;
+events.forEach(function(e){w.removeEventListener(e,load);});
+w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var j=d.createElement('script');j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}
+events.forEach(function(e){w.addEventListener(e,load,{passive:true});});
+setTimeout(load,10000);
+})(window,document,'${GTM_CONTAINER_ID}');`,
           }}
         />
         {/* Commits the palette to <html> before first paint — no theme flash. */}

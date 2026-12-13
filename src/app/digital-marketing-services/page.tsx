@@ -620,17 +620,14 @@ export default function DigitalMarketingPlatformPage() {
           Problem, and links its first mention of "digital marketing
           services" to the portfolio. The block under it is the brief's
           "What's Included" checklist item; the brief names no items, so the
-          eight below are this page's own service cards, unchanged. */}
+          eight below are this page's own service cards, unchanged.
+          Later SEO review: the keyword itself is plain text now, and the
+          link sits at the end under a label that says where it goes. */}
       <section className="bg-white pt-12 pb-2 md:pt-14">
         <div className="shell">
           <Reveal>
             <p className={`${P} max-w-4xl`}>
-              <Link
-                href="/our-portfolio"
-                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
-              >
-                Digital marketing services
-              </Link>{" "}
+              Digital marketing services{" "}
               bring together paid advertising, SEO, social media, content and
               AI search visibility into one connected strategy. Instead of
               running channels in isolation, Onyxera Tech&rsquo;s digital
@@ -639,7 +636,14 @@ export default function DigitalMarketingPlatformPage() {
               turn more of that attention into real customers. Our digital
               marketing services cover everything from Google Ads and Meta Ads
               management to content marketing, social media and AI powered
-              search discovery managed as one strategy, not separate silos.
+              search discovery managed as one strategy, not separate silos.{" "}
+              <Link
+                href="/our-portfolio"
+                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
+              >
+                View our client case studies
+              </Link>
+              .
             </p>
           </Reveal>
 

@@ -368,7 +368,9 @@ export default function AutomationFunnelPage() {
       {/* ---------------- intro ----------------
           The brief places this paragraph after the hero and before The
           Challenge, and links its first mention of "automation solutions"
-          to the portfolio. */}
+          to the portfolio.
+          Later SEO review: the keyword itself is plain text now, and the
+          link sits at the end under a label that says where it goes. */}
       <section className="bg-white pt-12 pb-2 md:pt-14">
         <div className="shell">
           <Reveal>
@@ -377,19 +379,21 @@ export default function AutomationFunnelPage() {
               {/* `prose-link` is used on /odoo and /services but is not
                   defined in any stylesheet, so it renders as plain text.
                   Styled here instead, in this page's own blue. */}
-              <Link
-                href="/our-portfolio"
-                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
-              >
-                automation solutions
-              </Link>{" "}
+              automation solutions{" "}
               that remove repetitive, manual work from your business. From AI
               chatbots and CRM automation to workflow automation and lead
               management, our automation solutions connect the tools you
               already use so your team spends less time on data entry and
               follow ups, and more time on the work that actually grows the
               business. Every automation solution we build is custom to how
-              your business runs not a generic template.
+              your business runs not a generic template.{" "}
+              <Link
+                href="/our-portfolio"
+                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
+              >
+                View our client case studies
+              </Link>
+              .
             </p>
           </Reveal>
         </div>

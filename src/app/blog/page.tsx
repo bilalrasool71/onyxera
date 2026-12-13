@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BlogList } from "@/components/blog/BlogList";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { listCategories, listPosts } from "@/lib/blog";
 import { graph } from "@/lib/schema";
 import { openGraph, site } from "@/lib/site";
 
@@ -33,12 +34,20 @@ const schema = graph([
   },
 ]);
 
-export default function Page() {
+export default async function Page() {
+  /* Read once at build time so the post links are in the HTML itself. The
+     browser reads them again, so a new blog still shows without a rebuild.
+     If the server is unreachable the page builds empty and fills in later. */
+  const [posts, categories] = await Promise.all([
+    listPosts(1).catch(() => undefined),
+    listCategories().catch(() => undefined),
+  ]);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
       <PageHeader eyebrow="Blog" title="Latest from our team" intro={description} />
-      <BlogList />
+      <BlogList initialPosts={posts} initialCategories={categories} />
     </>
   );
 }

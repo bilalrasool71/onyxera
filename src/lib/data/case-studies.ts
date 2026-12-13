@@ -80,6 +80,8 @@ export type CaseStudy = {
 const allCaseStudies: CaseStudy[] = [
   {
     slug: "mobile-amusements",
+    metaDescription:
+      "SEO work for Mobile Amusements: better page targeting, crawlability, internal linking and website performance for organic search growth.",
     seoTitle: "Mobile Amusements Website Case Study",
     proof: {
       before: [
@@ -205,6 +207,8 @@ const allCaseStudies: CaseStudy[] = [
 
   {
     slug: "southern-clinic",
+    metaDescription:
+      "Technical SEO recovery for a healthcare website: canonical, redirect, indexing and sitemap fixes, plus rebuilt page structure and content.",
     seoTitle: "Southern Clinic Website Case Study",
     coverImage: {
       src: "/images/work/southern-clinic.webp",
@@ -468,6 +472,8 @@ const allCaseStudies: CaseStudy[] = [
 
   {
     slug: "snowads",
+    metaDescription:
+      "An ad publishing platform built from the ground up, where publishers manage websites, advertising, earnings and payments in one place.",
     seoTitle: "Snowads Website Case Study",
     proof: {
       after: [
@@ -717,6 +723,8 @@ const allCaseStudies: CaseStudy[] = [
 
   {
     slug: "iot-hardware-social-growth",
+    metaDescription:
+      "Social media strategy, content and account management for an electronics and IoT hardware brand, built to reach an engineering audience.",
     seoTitle: "IoT Hardware Social Media Case Study",
     coverImage: {
       src: "/images/work/iot-hardware-social-growth/after-2-views.webp",
@@ -833,6 +841,8 @@ const allCaseStudies: CaseStudy[] = [
 
   {
     slug: "erp-integration-automation",
+    metaDescription:
+      "A modular Python integration layer that lets an existing PHP ERP communicate with external platforms through structured JSON interfaces.",
     seoTitle: "ERP Integration & Automation Case Study",
     coverImage: {
       src: "/images/work/erp-integration-automation/1-architecture.svg",
@@ -927,6 +937,8 @@ const allCaseStudies: CaseStudy[] = [
 
   {
     slug: "ecommerce-product-discovery",
+    metaDescription:
+      "A recommendation engine built into an online store, adding personalised product discovery while keeping the site fast, responsive and simple.",
     seoTitle: "Ecommerce Product Discovery Case Study",
     coverImage: {
       src: "/images/work/ecommerce-product-discovery/1-storefront.webp",
@@ -1025,6 +1037,8 @@ const allCaseStudies: CaseStudy[] = [
 
   {
     slug: "tax-document-automation",
+    metaDescription:
+      "A document workflow that replaces manual sorting, form identification and data entry, sending extracted data straight into tax software.",
     seoTitle: "Tax Document Automation Case Study",
     coverImage: {
       src: "/images/work/tax-document-automation/1-workflow.webp",
@@ -1234,6 +1248,8 @@ const allCaseStudies: CaseStudy[] = [
 
   {
     slug: "web-application-penetration-testing",
+    metaDescription:
+      "Web application penetration testing that helped a business services client fix weaknesses and understand its real security exposure.",
     seoTitle: "Web Application Penetration Testing Case Study",
     coverImage: {
       src: "/images/work/web-application-penetration-testing/1-coverage-to-impact.svg",

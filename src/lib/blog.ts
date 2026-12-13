@@ -29,7 +29,10 @@ async function get<T>(path: string): Promise<T> {
     | { success: boolean; message?: string; data?: T }
     | null;
   if (!res.ok || !body?.success || body.data === undefined) {
-    throw new Error(body?.message || `Request failed (${res.status}).`);
+    /* The status tells a missing post from a server that is having trouble. */
+    throw Object.assign(new Error(body?.message || `Request failed (${res.status}).`), {
+      status: res.status,
+    });
   }
   return body.data;
 }
@@ -59,6 +62,8 @@ export function listCategories() {
 export function formatDate(value: string) {
   const iso = /[zZ]|[+-]\d\d:?\d\d$/.test(value) ? value : `${value}Z`;
   return new Date(iso).toLocaleDateString("en-AU", {
+    /* Fixed, so the date built into the page matches the one the browser draws. */
+    timeZone: "Australia/Adelaide",
     day: "numeric",
     month: "long",
     year: "numeric",

@@ -1,30 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { formatDate, listCategories, listPosts, type PublicPost } from "@/lib/blog";
+import { formatDate, listCategories, listPosts, type Paged, type PublicPost } from "@/lib/blog";
 import type { Category } from "@/lib/catalog";
 import { postPath } from "@/lib/posts";
 
 /* Read in the browser, so a new blog shows without rebuilding the website. */
-export function BlogList() {
-  const [categories, setCategories] = useState<Category[]>([]);
+export function BlogList({
+  initialPosts,
+  initialCategories = [],
+}: {
+  initialPosts?: Paged<PublicPost>;
+  initialCategories?: Category[];
+}) {
+  const [categories, setCategories] = useState<Category[]>(initialCategories);
   /* null until the address has been read. */
   const [category, setCategory] = useState<string | null>(null);
   const [page, setPage] = useState(1);
-  const [posts, setPosts] = useState<PublicPost[]>([]);
-  const [totalPages, setTotalPages] = useState(1);
-  const [status, setStatus] = useState("Loading…");
+  const [posts, setPosts] = useState<PublicPost[]>(initialPosts?.items ?? []);
+  const [totalPages, setTotalPages] = useState(initialPosts?.totalPages ?? 1);
+  const [status, setStatus] = useState(initialPosts?.items.length ? "" : "Loading…");
+  /* True while the cards on screen are the ones built into the page. */
+  const builtIn = useRef(Boolean(initialPosts?.items.length));
 
   useEffect(() => {
-    setCategory(new URLSearchParams(window.location.search).get("category") ?? "");
+    const chosen = new URLSearchParams(window.location.search).get("category") ?? "";
+    /* The built-in cards are all categories, so a filtered address drops them. */
+    if (chosen) {
+      builtIn.current = false;
+      setPosts([]);
+    }
+    setCategory(chosen);
     listCategories().then(setCategories).catch(() => {});
   }, []);
 
   useEffect(() => {
     if (category === null) return;
     let stale = false;
-    setStatus("Loading…");
+    if (!builtIn.current) setStatus("Loading…");
+    builtIn.current = false;
     listPosts(page, category)
       .then((data) => {
         if (stale) return;
@@ -39,6 +54,8 @@ export function BlogList() {
   }, [category, page]);
 
   function choose(slug: string) {
+    /* Pressing the open tab again would empty the list and load nothing. */
+    if (slug === category) return;
     window.history.replaceState(null, "", slug ? `/blog?category=${slug}` : "/blog");
     setPosts([]);
     setPage(1);

@@ -459,7 +459,9 @@ export default function CyberSecurityPlatformPage() {
       {/* ---------------- intro ----------------
           The brief places this paragraph and the definition block below it
           after the hero and before The Challenge, and links the first
-          mention of "cybersecurity solutions" to the portfolio. */}
+          mention of "cybersecurity solutions" to the portfolio.
+          Later SEO review: the keyword itself is plain text now, and the
+          link sits at the end under a label that says where it goes. */}
       <section className="bg-white pt-12 pb-2 md:pt-14">
         <div className="shell">
           <Reveal>
@@ -467,12 +469,7 @@ export default function CyberSecurityPlatformPage() {
               {/* `prose-link` is used elsewhere in this project but is not
                   defined in any stylesheet, so it renders as plain text.
                   Styled here instead, in this page's own blue. */}
-              <Link
-                href="/our-portfolio"
-                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
-              >
-                Cybersecurity solutions
-              </Link>{" "}
+              Cybersecurity solutions{" "}
               protect a business&rsquo;s systems, data and people from threats
               such as data breaches, ransomware and unauthorised access.
               Onyxera Tech delivers end-to-end cybersecurity solutions covering
@@ -480,7 +477,14 @@ export default function CyberSecurityPlatformPage() {
               cloud security, identity and access management, data protection
               and compliance. Rather than a one-off audit, our cybersecurity
               solutions combine prevention, continuous monitoring and rapid
-              response, so your business stays protected as threats evolve.
+              response, so your business stays protected as threats evolve.{" "}
+              <Link
+                href="/our-portfolio"
+                className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
+              >
+                View our client case studies
+              </Link>
+              .
             </p>
           </Reveal>
 

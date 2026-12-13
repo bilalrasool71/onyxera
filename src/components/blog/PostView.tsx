@@ -14,6 +14,7 @@ export function PostView() {
   const [post, setPost] = useState<Post | null>(null);
   const [more, setMore] = useState<PublicPost[]>([]);
   const [error, setError] = useState("");
+  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     const slug = window.location.pathname.split("/").filter(Boolean).pop() ?? "";
@@ -29,8 +30,24 @@ export function PostView() {
           .then((list) => setMore(list.items.filter((x) => x.slug !== p.slug).slice(0, 3)))
           .catch(() => {});
       })
-      .catch((err: Error) => setError(err.message));
+      .catch((err: Error & { status?: number }) => {
+        setError(err.message);
+        setMissing(err.status === 404);
+      });
   }, []);
+
+  /* Every address under /blog/ is served by this one page, so the host cannot
+     answer 404 for a post that does not exist. noindex keeps it out of search.
+     Only for a real "not found": a server fault must not hide good posts. */
+  useEffect(() => {
+    if (!missing) return;
+    const tag = document.createElement("meta");
+    tag.name = "robots";
+    tag.content = "noindex";
+    document.head.appendChild(tag);
+    document.title = `Page not found | ${site.name}`;
+    return () => tag.remove();
+  }, [missing]);
 
   const faqs = post?.seo?.faqs ?? [];
 
