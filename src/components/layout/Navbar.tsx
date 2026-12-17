@@ -29,7 +29,7 @@ import { cn, numberWord } from "@/lib/utils";
    soft blue tint and blue text — no outline, so it never competes with the
    blue "Start a project" CTA sitting next to it. */
 const NAV_PILL =
-  "flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap xl:px-4 transition-colors duration-300";
+  "flex items-center gap-1.5 rounded-[5px] px-3 py-2 text-sm font-medium whitespace-nowrap xl:px-4 transition-colors duration-300";
 const NAV_ACTIVE = "bg-blue-400/12 text-accent";
 const NAV_IDLE = "text-fg-body hover:bg-glass hover:text-fg";
 
@@ -50,6 +50,82 @@ const ALL_FUNNEL_LINKS = [
     tagline: "Capture, qualify and follow up on autopilot",
     icon: Bot,
   },
+];
+
+/* The pages under each group. Listed by hand: importing their copy here would
+   ship all of it with every page. */
+const SOFTWARE_PAGES = [
+  ["web-development", "Web Development"],
+  ["mobile-app-development", "Mobile App Development"],
+  ["custom-software-development", "Custom Software Development"],
+  ["ecommerce-development", "Ecommerce Development"],
+  ["api-software-integration", "API & Software Integration"],
+].map(([slug, label]) => ({ href: `/services/software-application-development/${slug}`, label }));
+const ERP_PAGES = [
+  ["erp-implementation", "ERP Implementation"],
+  ["odoo-erp", "Odoo ERP"],
+  ["frappe-erpnext", "Frappe ERPNext"],
+  ["crm-solutions", "CRM Solutions"],
+  ["gohighlevel", "GoHighLevel"],
+  ["business-management-systems", "Business Management Systems"],
+].map(([slug, label]) => ({ href: `/services/erp-crm-business-systems/${slug}`, label }));
+const AI_PAGES = [
+  ["ai-automation", "AI Automation"],
+  ["business-process-automation", "Business Process Automation"],
+  ["rpa", "RPA"],
+  ["workflow-automation", "Workflow Automation"],
+  ["system-integration", "System Integration"],
+  ["customer-engagement-automation", "Customer Engagement Automation"],
+].map(([slug, label]) => ({ href: `/services/ai-automation-integration/${slug}`, label }));
+
+const SEO_PAGES = [
+  ["technical-seo", "Technical SEO"],
+  ["on-page-seo", "On-Page SEO"],
+  ["off-page-seo", "Off-Page SEO"],
+  ["local-seo", "Local SEO"],
+  ["ecommerce-seo", "Ecommerce SEO"],
+  ["ai-seo-aeo-geo", "AI SEO (AEO & GEO)"],
+  ["international-seo", "International SEO"],
+].map(([slug, label]) => ({ href: `/services/seo-search-visibility/${slug}`, label }));
+const MARKETING_PAGES = [
+  ["paid-advertising", "Paid Advertising"],
+  ["social-media-marketing", "Social Media Marketing"],
+  ["content-marketing", "Content Marketing"],
+  ["email-sms-marketing", "Email & SMS Marketing"],
+  ["conversion-rate-optimization", "Conversion Rate Optimization"],
+  ["performance-marketing", "Performance Marketing"],
+].map(([slug, label]) => ({ href: `/services/digital-marketing-growth/${slug}`, label }));
+const SECURITY_PAGES = [
+  ["security-assessment", "Security Assessment"],
+  ["penetration-testing", "Penetration Testing"],
+  ["application-security", "Application Security"],
+  ["cloud-security", "Cloud Security"],
+  ["identity-access-management", "Identity & Access Management"],
+  ["governance-compliance", "Governance & Compliance"],
+  ["monitoring-incident-response", "Monitoring & Incident Response"],
+].map(([slug, label]) => ({ href: `/services/cybersecurity-data-protection/${slug}`, label }));
+
+const serviceItem = (slug: string) => {
+  const s = services.find((x) => x.slug === slug)!;
+  return { key: s.slug, href: `/services/${s.slug}`, navLabel: s.navLabel, tagline: s.tagline, icon: s.icon };
+};
+
+/* The services panel, in the order of the client's document. ERP has pages of
+   its own but no entry in `services`, so it is written out here. */
+const MENU_SERVICES = [
+  { ...serviceItem("software-application-development"), pages: SOFTWARE_PAGES },
+  {
+    key: "erp-crm-business-systems",
+    href: "/services/erp-crm-business-systems",
+    navLabel: "ERP, CRM & Business Systems",
+    tagline: "Sales, finance and operations connected",
+    icon: Boxes,
+    pages: ERP_PAGES,
+  },
+  { ...serviceItem("ai-automation-integration"), pages: AI_PAGES },
+  { ...serviceItem("seo-search-visibility"), pages: SEO_PAGES },
+  { ...serviceItem("digital-marketing-growth"), pages: MARKETING_PAGES },
+  { ...serviceItem("cybersecurity-data-protection"), pages: SECURITY_PAGES },
 ];
 
 /* Hidden for now at the client's request. The page itself stays live and
@@ -155,6 +231,8 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  /** Which service shows its pages in the mobile menu. */
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   /* Which header dropdown is open, if any. One value rather than a flag per
      menu: opening either must close the other, and a single piece of state
      makes that impossible to get wrong. */
@@ -375,43 +453,75 @@ export function Navbar() {
                 )}
               >
                 <div className="shell flex justify-center pt-3">
-                  <div className="pointer-events-auto flex w-full max-w-[50rem] overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-lifted">
+                  <div className="pointer-events-auto relative flex w-full max-w-[46rem] overflow-hidden rounded-[5px] border border-line-strong bg-surface shadow-lifted">
                     <div className="min-w-0 flex-1 p-2">
                       {/* auto-rows-fr so the rows share whatever height the
                         aside sets — otherwise the column ends in dead space. */}
-                      <div className="grid h-full auto-rows-fr grid-cols-2 gap-1">
-                        {services.map((s) => (
-                          <Link
-                            key={s.slug}
-                            href={`/services/${s.slug}`}
-                            className="group relative flex items-center gap-3 rounded-xl border border-transparent p-3 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-accent-icon/50 hover:bg-glass"
-                          >
-                            <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-line-strong bg-glass text-accent transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-accent-icon/60 group-hover:bg-blue-400/18">
-                              <s.icon className="size-4" strokeWidth={1.75} />
-                            </span>
-                            <span className="min-w-0 flex-1 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
-                              <span className="flex items-center gap-1.5">
-                                <span className="font-display text-sm font-medium text-fg transition-colors duration-300 group-hover:text-accent-strong">
-                                  {s.navLabel}
+                      <div className="grid h-full auto-rows-fr grid-cols-1 gap-1">
+                        {MENU_SERVICES.map((s) => (
+                          <div key={s.key} className="group/sub flex flex-col">
+                            <Link
+                              href={s.href}
+                              className="group relative flex flex-1 items-center gap-3 rounded-[5px] border border-transparent p-3 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-accent-icon/50 hover:bg-glass"
+                            >
+                              <span className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-line-strong bg-glass text-accent transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-accent-icon/60 group-hover:bg-blue-400/18">
+                                <s.icon className="size-4" strokeWidth={1.75} />
+                              </span>
+                              <span className="min-w-0 flex-1 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
+                                <span className="flex items-center gap-1.5">
+                                  <span className="font-display text-sm font-medium text-fg transition-colors duration-300 group-hover:text-accent-strong">
+                                    {s.navLabel}
+                                  </span>
+                                  {s.pages ? (
+                                  <ChevronDown aria-hidden="true" className="size-3.5 -rotate-90 text-accent" />
+                                ) : (
+                                  <ArrowUpRight
+                                    aria-hidden="true"
+                                    className="size-3.5 -translate-x-1 text-accent opacity-0 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100"
+                                  />
+                                )}
                                 </span>
-                                <ArrowUpRight
-                                  aria-hidden="true"
-                                  className="size-3.5 -translate-x-1 text-accent opacity-0 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100"
-                                />
+                                <span className="mt-0.5 block text-xs leading-snug text-fg-subtle">
+                                  {s.tagline}
+                                </span>
                               </span>
-                              <span className="mt-0.5 block text-xs leading-snug text-fg-subtle">
-                                {s.tagline}
-                              </span>
-                            </span>
-                          </Link>
+                            </Link>
+                            {s.pages && (
+                              /* Its pages, shown while the pointer or the
+                                 keyboard is on this item. Only while the panel
+                                 is open: `visible` on a child would otherwise
+                                 show through the closed panel. */
+                              <ul
+                                className={cn(
+                                  "invisible absolute inset-y-0 right-0 z-10 w-[15rem] border-l border-line bg-bg p-3 opacity-0 transition-all duration-200 before:absolute before:inset-y-0 before:right-full before:w-3 xl:w-[16rem]",
+                                  openMenu === "services" &&
+                                    "group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100",
+                                )}
+                              >
+                                <li aria-hidden="true" className="px-3 pt-2 pb-3">
+                                  <span className="eyebrow eyebrow-plain">{s.navLabel}</span>
+                                </li>
+                                {s.pages.map((item) => (
+                                  <li key={item.href}>
+                                    <Link
+                                      href={item.href}
+                                      className="block rounded-[5px] px-3 py-2 text-[0.8125rem] text-fg-body transition-colors duration-200 hover:bg-glass hover:text-accent"
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
                         ))}
                         {FUNNEL_LINKS.map((f) => (
                         <Link
                           key={f.href}
                           href={f.href}
-                          className="group relative flex items-center gap-3 rounded-xl border border-transparent p-3 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-accent-icon/50 hover:bg-glass"
+                          className="group relative flex items-center gap-3 rounded-[5px] border border-transparent p-3 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-accent-icon/50 hover:bg-glass"
                         >
-                          <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-line-strong bg-glass text-accent transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-accent-icon/60 group-hover:bg-blue-400/18">
+                          <span className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-line-strong bg-glass text-accent transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-accent-icon/60 group-hover:bg-blue-400/18">
                             <f.icon className="size-4" strokeWidth={1.75} />
                           </span>
                           <span className="min-w-0 flex-1 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
@@ -455,7 +565,7 @@ export function Navbar() {
                           is not us.
                         </p>
                         <div className="mt-auto pt-4">
-                          <ButtonLink href="/contact" className="w-full">
+                          <ButtonLink href="/contact" className="w-full rounded-[5px]!">
                             Tell us the problem
                           </ButtonLink>
                           <div className="mt-3 flex flex-col gap-2">
@@ -463,7 +573,7 @@ export function Navbar() {
                               href="/services"
                               className="group flex items-center justify-center gap-1.5 text-[0.8125rem] font-medium text-fg-muted transition-colors duration-300 hover:text-accent"
                             >
-                              Compare all {numberWord(services.length)}
+                              Compare all {numberWord(MENU_SERVICES.length)}
                               <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                             </Link>
                             {/* Real client work is the strongest thing on the
@@ -541,7 +651,7 @@ export function Navbar() {
                   {/* Built exactly like the services panel: the list on the
                       left, three across, and the same "not sure" aside on the
                       right, so the two dropdowns read as one set. */}
-                  <div className="pointer-events-auto flex w-full max-w-[46rem] overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-lifted">
+                  <div className="pointer-events-auto flex w-full max-w-[46rem] overflow-hidden rounded-[5px] border border-line-strong bg-surface shadow-lifted">
                     <div className="min-w-0 flex-1 p-2">
                       <div className="grid h-full auto-rows-fr grid-cols-1 gap-1">
                         {PLATFORM_LINKS.map((f) => (
@@ -549,11 +659,11 @@ export function Navbar() {
                             key={f.href}
                             href={f.href}
                             className={cn(
-                              "group relative flex items-center gap-3 rounded-xl border p-3 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-accent-icon/50 hover:bg-glass",
+                              "group relative flex items-center gap-3 rounded-[5px] border p-3 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-accent-icon/50 hover:bg-glass",
                               isActive(f.href) ? "border-transparent bg-glass" : "border-transparent",
                             )}
                           >
-                            <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-line-strong bg-glass text-accent transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-accent-icon/60 group-hover:bg-blue-400/18">
+                            <span className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-line-strong bg-glass text-accent transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-accent-icon/60 group-hover:bg-blue-400/18">
                               <f.icon className="size-4" strokeWidth={1.75} />
                             </span>
                             <span className="min-w-0 flex-1 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
@@ -589,7 +699,7 @@ export function Navbar() {
                           platform that fits, even if it is not one of these.
                         </p>
                         <div className="mt-auto pt-4">
-                          <ButtonLink href="/contact" className="w-full">
+                          <ButtonLink href="/contact" className="w-full rounded-[5px]!">
                             Get a recommendation
                           </ButtonLink>
                           <div className="mt-3 flex flex-col gap-2">
@@ -706,36 +816,54 @@ export function Navbar() {
 
           <p className="eyebrow mb-5">Services</p>
           <div className="flex flex-col">
-            {services.map((s, i) => (
-              <Link
-                key={s.slug}
-                href={`/services/${s.slug}`}
+            {MENU_SERVICES.map((s, i) => (
+              <div
+                key={s.key}
                 style={{
                   transitionDelay: menuOpen ? `${120 + i * 45}ms` : "0ms",
                 }}
                 className={cn(
-                  "flex items-center gap-4 border-b border-line py-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                  menuOpen
-                    ? "translate-y-0 opacity-100"
-                    : "translate-y-4 opacity-0",
+                  "border-b border-line transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  menuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
                 )}
               >
-                <s.icon
-                  className="size-5 shrink-0 text-accent-icon"
-                  strokeWidth={1.75}
-                />
-                <span className="font-display text-lg font-medium text-fg">
-                  {s.navLabel}
-                </span>
-                <ArrowUpRight className="ml-auto size-4 text-fg-faint" />
-              </Link>
+                <div className="flex items-center">
+                  <Link href={s.href} className="flex min-w-0 flex-1 items-center gap-4 py-4">
+                    <s.icon className="size-5 shrink-0 text-accent-icon" strokeWidth={1.75} />
+                    <span className="font-display text-lg font-medium text-fg">{s.navLabel}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={openGroup === s.key}
+                    aria-label={`${s.navLabel} pages`}
+                    onClick={() => setOpenGroup(openGroup === s.key ? null : s.key)}
+                    className="grid size-11 shrink-0 place-items-center text-fg-faint"
+                  >
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={cn("size-5 transition-transform duration-200", openGroup === s.key && "rotate-180")}
+                    />
+                  </button>
+                </div>
+                {openGroup === s.key && (
+                  <ul className="pb-3 pl-9">
+                    {s.pages.map((item) => (
+                      <li key={item.href}>
+                        <Link href={item.href} className="block py-2 text-[0.9375rem] text-fg-body">
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             ))}
             {FUNNEL_LINKS.map((f, i) => (
             <Link
               key={f.href}
               href={f.href}
               style={{
-                transitionDelay: menuOpen ? `${120 + (services.length + i) * 45}ms` : "0ms",
+                transitionDelay: menuOpen ? `${120 + (MENU_SERVICES.length + i) * 45}ms` : "0ms",
               }}
               className={cn(
                 "flex items-center gap-4 border-b border-line py-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",

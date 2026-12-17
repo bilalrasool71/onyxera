@@ -3,9 +3,9 @@ import { BrainCircuit, Globe, Search, ServerCog, ShoppingCart, Sparkles, Type } 
 
 export const seo: Service = /* ------------------------------------------------------------------ */
   {
-    slug: "seo-and-ai-seo",
+    slug: "seo-search-visibility",
     name: "Search Engine Optimisation",
-    navLabel: "SEO and AI SEO",
+    navLabel: "SEO & Search Visibility",
     icon: Search,
     tagline: "Compounding traffic, not rented clicks",
     summary:

@@ -89,13 +89,21 @@ export function Footer() {
           <nav aria-label="Services">
             <ColHeading>Services</ColHeading>
             <ul className="space-y-3.5">
-              {services.map((s) => (
+              {services.flatMap((s) => [
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className={COL_LINK}>
                     {s.navLabel}
                   </Link>
+                </li>,
+              /* ERP has its own pages but no entry in `services`. */
+              s.slug === "software-application-development" && (
+                <li key="erp">
+                  <Link href="/services/erp-crm-business-systems" className={COL_LINK}>
+                    ERP, CRM &amp; Business Systems
+                  </Link>
                 </li>
-              ))}
+              ),
+              ])}
             </ul>
           </nav>
 

@@ -269,7 +269,7 @@ const faqsLeft = [
 const faqsRight = [
   {
     q: "Will SEO work for a new website?",
-    a: "Yes. A new website is a good time to start, because the technical foundations and content structure can be built right from day one. If you are still planning the site, see our [development solutions](/services/development-solutions).",
+    a: "Yes. A new website is a good time to start, because the technical foundations and content structure can be built right from day one. If you are still planning the site, see our [development solutions](/services/software-application-development).",
   },
   {
     q: "Can you optimise for AI search platforms?",
@@ -285,7 +285,7 @@ const faqsRight = [
   },
   {
     q: "Do you offer ongoing support?",
-    a: "Yes. Search keeps changing, so we keep monitoring performance and making data driven improvements. Read more about our [SEO and AI SEO services](/services/seo-and-ai-seo).",
+    a: "Yes. Search keeps changing, so we keep monitoring performance and making data driven improvements. Read more about our [SEO and AI SEO services](/services/seo-search-visibility).",
   },
 ];
 
@@ -373,7 +373,7 @@ function Points({ items }: { items: { icon: IconType; line1: string; line2: stri
   );
 }
 
-const SEO = getService("seo-and-ai-seo")!;
+const SEO = getService("seo-search-visibility")!;
 
 export default function SeoPlatformPage() {
   return (
@@ -603,7 +603,7 @@ export default function SeoPlatformPage() {
             </div>
             <Reveal delay={200}>
               <Link
-                href="/services/seo-and-ai-seo"
+                href="/services/seo-search-visibility"
                 className="group inline-flex items-center gap-2 text-[0.9375rem] font-bold text-[#4f81bc] transition-colors duration-300 hover:text-[#3e68a1]"
               >
                 Explore All SEO Services
@@ -728,7 +728,7 @@ export default function SeoPlatformPage() {
       </section>
 
       {/* ---------------- tools & stack ----------------
-          The same band as /services/seo-and-ai-seo, fed from that service's
+          The same band as /services/seo-search-visibility, fed from that service's
           own list, so the two pages never drift apart. Placed after the
           process, as on /automation-funnel. */}
       {/* The brief gives this band alt text. It is a marquee of individual

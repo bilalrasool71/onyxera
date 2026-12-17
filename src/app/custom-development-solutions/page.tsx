@@ -324,7 +324,7 @@ function CardGrid({
   );
 }
 
-const DEVELOPMENT = getService("development-solutions")!;
+const DEVELOPMENT = getService("software-application-development")!;
 
 export default function DevelopmentPlatformPage() {
   return (
@@ -510,7 +510,7 @@ export default function DevelopmentPlatformPage() {
             </Reveal>
             <Reveal delay={220}>
               <Link
-                href="/services/development-solutions"
+                href="/services/software-application-development"
                 className="group mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-bold text-[#4f81bc] transition-colors duration-300 hover:text-[#3e68a1]"
               >
                 Explore All Development Solutions
@@ -570,7 +570,7 @@ export default function DevelopmentPlatformPage() {
       </section>
 
       {/* ---------------- tools & stack ----------------
-          The same band as /services/development-solutions, fed from that
+          The same band as /services/software-application-development, fed from that
           service's own list. It follows "Modern Technology" rather than the
           journey here: the outcomes band after the journey is already a
           theme band, and two in a row would read as one. */}

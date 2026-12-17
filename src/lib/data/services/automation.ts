@@ -16,9 +16,9 @@ import {
 
 export const automation: Service = /* ------------------------------------------------------------------ */
   {
-    slug: "automation",
-    name: "Automation & AI Workflows",
-    navLabel: "Automation",
+    slug: "ai-automation-integration",
+    name: "AI, Automation & Integration",
+    navLabel: "AI & Automation",
     icon: Workflow,
     tagline: "Give your team their week back",
     summary:

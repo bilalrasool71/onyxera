@@ -306,11 +306,11 @@ function SecurityVisual() {
 /* ------------------------------------------------------------------ */
 
 const BY_SLUG: Record<string, () => React.JSX.Element> = {
-  "seo-and-ai-seo": SeoVisual,
-  "development-solutions": WebAppVisual,
-  "digital-marketing": MarketingVisual,
-  automation: AutomationVisual,
-  "cyber-security": SecurityVisual,
+  "seo-search-visibility": SeoVisual,
+  "software-application-development": WebAppVisual,
+  "digital-marketing-growth": MarketingVisual,
+  "ai-automation-integration": AutomationVisual,
+  "cybersecurity-data-protection": SecurityVisual,
 };
 
 /* Rendered illustrations stood in these five folds for a while and have been

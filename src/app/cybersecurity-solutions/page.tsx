@@ -380,7 +380,7 @@ function IconSquare({ icon: Icon, color = "#1a6df5" }: { icon: IconType; color?:
 const BTN =
   "group inline-flex items-center justify-center gap-2 rounded-md bg-[#6a9bd1] px-5 py-3 font-display text-sm font-bold text-[color:var(--btn-fg)] transition-colors duration-300 hover:bg-[#4f81bc]";
 
-const CYBER = getService("cyber-security")!;
+const CYBER = getService("cybersecurity-data-protection")!;
 
 export default function CyberSecurityPlatformPage() {
   return (
@@ -627,7 +627,7 @@ export default function CyberSecurityPlatformPage() {
             </div>
             <Reveal delay={220}>
               <Link
-                href="/services/cyber-security"
+                href="/services/cybersecurity-data-protection"
                 className="group inline-flex items-center gap-2 text-[0.9375rem] font-bold text-[#4f81bc] transition-colors duration-300 hover:text-[#3e68a1]"
               >
                 Explore All Cyber Security Services
@@ -707,7 +707,7 @@ export default function CyberSecurityPlatformPage() {
       </section>
 
       {/* ---------------- tools & stack ----------------
-          The same band as /services/cyber-security, fed from that service's
+          The same band as /services/cybersecurity-data-protection, fed from that service's
           own list. Placed after the journey, as on the other platform pages. */}
       {/* The brief gives this band alt text. It is a marquee of individual
           tool logos rather than one image, so the text names the band. */}

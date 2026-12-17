@@ -272,7 +272,7 @@ function IconCircle({ icon: Icon }: { icon: IconType }) {
 const BTN =
   "group inline-flex items-center justify-center gap-2.5 rounded-md bg-[#6a9bd1] px-6 py-3.5 font-display text-[0.9375rem] font-bold text-[color:var(--btn-fg)] transition-colors duration-300 hover:bg-[#4f81bc]";
 
-const AUTOMATION = getService("automation")!;
+const AUTOMATION = getService("ai-automation-integration")!;
 
 export default function AutomationFunnelPage() {
   return (
@@ -513,7 +513,7 @@ export default function AutomationFunnelPage() {
             </div>
             <Reveal delay={200}>
               <Link
-                href="/services/automation"
+                href="/services/ai-automation-integration"
                 className="group inline-flex items-center gap-2 text-[0.9375rem] font-bold text-[#4f81bc] transition-colors duration-300 hover:text-[#3e68a1]"
               >
                 Explore All Automation Services
@@ -630,7 +630,7 @@ export default function AutomationFunnelPage() {
       </section>
 
       {/* ---------------- tools & stack ----------------
-          The same band as /services/automation, fed from that service's own
+          The same band as /services/ai-automation-integration, fed from that service's own
           list, so the two pages never drift apart. Placed after the journey,
           where a reader has just seen how the work runs. */}
       {/* The brief gives this band alt text. It is a marquee of individual

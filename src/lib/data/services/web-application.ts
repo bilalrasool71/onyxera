@@ -18,9 +18,9 @@ export const web_application: Service = /* -------------------------------------
   {
     /* Brief: "URL change: development solutions". The old /services/web-application
        is 301'd to this in firebase.json — it is indexed, so it must not 404. */
-    slug: "development-solutions",
-    name: "Development Solutions",
-    navLabel: "Development Solutions",
+    slug: "software-application-development",
+    name: "Software & Application Development",
+    navLabel: "Software & App Development",
     icon: Blocks,
     tagline: "Products that hold up under real load",
     summary:

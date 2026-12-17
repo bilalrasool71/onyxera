@@ -259,7 +259,7 @@ const faqsRight = [
   },
   {
     q: "Can ERPNext integrate with our existing systems?",
-    a: "Yes. ERPNext can be connected with existing [websites](/our-portfolio/erp-integration-automation), [ecommerce](/our-portfolio/ecommerce-product-discovery) platforms, payment systems, CRM platforms and other [business applications](/services/development-solutions). We first assess your current systems and workflows, then determine which integrations are necessary to improve data flow and reduce duplicated manual work.",
+    a: "Yes. ERPNext can be connected with existing [websites](/our-portfolio/erp-integration-automation), [ecommerce](/our-portfolio/ecommerce-product-discovery) platforms, payment systems, CRM platforms and other [business applications](/services/software-application-development). We first assess your current systems and workflows, then determine which integrations are necessary to improve data flow and reduce duplicated manual work.",
   },
   {
     q: "How much customisation does ERPNext require?",

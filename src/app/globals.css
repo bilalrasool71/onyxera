@@ -922,6 +922,14 @@
       color 0.35s var(--ease-out-soft);
   }
 
+  /* On a phone a long label takes a second line instead of being cut off. */
+  @media (max-width: 30rem) {
+    .btn {
+      white-space: normal;
+      text-align: center;
+    }
+  }
+
   .btn:active {
     transform: translateY(1px) scale(0.985);
   }

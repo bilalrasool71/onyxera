@@ -181,7 +181,7 @@ const why: Item[] = [
 const faqsLeft = [
   {
     q: "How much does GoHighLevel implementation cost?",
-    a: "Cost depends on the scope how many pipelines, [automations](/services/automation) and integrations you need. We scope this during your [free consultation](/contact) and give you a clear package before any work begins.",
+    a: "Cost depends on the scope how many pipelines, [automations](/services/ai-automation-integration) and integrations you need. We scope this during your [free consultation](/contact) and give you a clear package before any work begins.",
   },
   {
     q: "Why should I hire a GoHighLevel implementation agency instead of setting it up myself?",
@@ -189,7 +189,7 @@ const faqsLeft = [
   },
   {
     q: "Can GoHighLevel be integrated with our existing website or web application?",
-    a: "Yes. Depending on your technology stack and requirements, GoHighLevel can be connected with websites, web applications, forms, APIs, and other [digital systems](/services/development-solutions).",
+    a: "Yes. Depending on your technology stack and requirements, GoHighLevel can be connected with websites, web applications, forms, APIs, and other [digital systems](/services/software-application-development).",
   },
 ];
 

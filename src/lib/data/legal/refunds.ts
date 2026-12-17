@@ -77,7 +77,7 @@ export const refundSections: LegalSection[] = [
        the colon that introduces the items. Kept as the client's prose. */
     heading: "Non refundable services",
     body: [
-      "Some services may not be eligible for a refund once delivered or commenced. These include, but are not limited to: completed development work, design work, [SEO work](/services/seo-and-ai-seo), marketing campaign management, [automation setup](/services/automation), consulting, security assessments and other professional services.",
+      "Some services may not be eligible for a refund once delivered or commenced. These include, but are not limited to: completed development work, design work, [SEO work](/services/seo-search-visibility), marketing campaign management, [automation setup](/services/ai-automation-integration), consulting, security assessments and other professional services.",
       "Where a service has an agreed cancellation or refund provision, the terms of that agreement shall apply.",
     ],
     needsReview: true,

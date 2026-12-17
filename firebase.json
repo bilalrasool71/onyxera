@@ -54,6 +54,31 @@
     ],
     "redirects": [
       {
+        "source": "/services/seo-and-ai-seo",
+        "destination": "/services/seo-search-visibility",
+        "type": 301
+      },
+      {
+        "source": "/services/digital-marketing",
+        "destination": "/services/digital-marketing-growth",
+        "type": 301
+      },
+      {
+        "source": "/services/cyber-security",
+        "destination": "/services/cybersecurity-data-protection",
+        "type": 301
+      },
+      {
+        "source": "/services/automation",
+        "destination": "/services/ai-automation-integration",
+        "type": 301
+      },
+      {
+        "source": "/services/development-solutions",
+        "destination": "/services/software-application-development",
+        "type": 301
+      },
+      {
         "source": "/seo-platform",
         "destination": "/seo-services",
         "type": 301
@@ -185,12 +210,12 @@
       },
       {
         "source": "/services/website-design",
-        "destination": "/services/development-solutions",
+        "destination": "/services/software-application-development",
         "type": 301
       },
       {
         "source": "/services/web-application",
-        "destination": "/services/development-solutions",
+        "destination": "/services/software-application-development",
         "type": 301
       },
       {
@@ -205,7 +230,7 @@
       },
       {
         "source": "/services/seo",
-        "destination": "/services/seo-and-ai-seo",
+        "destination": "/services/seo-search-visibility",
         "type": 301
       },
       {

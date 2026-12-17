@@ -1,42 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import {
-  ClientLogos,
-  CtaBand,
-  MetricStrip,
-  ProcessSteps,
-} from "@/components/sections/Shared";
-import { ServicesGrid } from "@/components/sections/ServicesGrid";
+import { Cards, Closing, heading } from "@/components/sections/Blocks";
+import { ClientLogos, CtaBand, MetricStrip, ProcessSteps } from "@/components/sections/Shared";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import {
-  aboutStats,
-  deliveryProcess,
-  differentiators,
-  originStory,
-} from "@/lib/data/agency";
-import { services } from "@/lib/data/services";
-import { graph, pageSchema } from "@/lib/schema";
-import { numberWord, titleCaseWord } from "@/lib/utils";
-import { openGraph } from "@/lib/site";
+import { aboutMeta, direction, disciplines, locations, offerings, projects, reasons, steps, story, trust } from "@/lib/data/about";
+import { aboutStats } from "@/lib/data/agency";
+import { graph, ORG_ID, pageSchema } from "@/lib/schema";
+import { openGraph, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  /* Title, description and Open Graph copy come from the SEO brief.
-     `absolute` because the brief writes each title in full, including the
-     brand — leaving the layout's "%s | Onyxera Tech" template to run would
-     print the company name twice. */
-  title: { absolute: "About Onyxera Tech" },
-  description:
-    "Learn about Onyxera Tech, our experience, approach and vision for helping businesses build better technology, automate work and achieve sustainable growth.",
+  /* `absolute` because the title already carries the brand. */
+  title: { absolute: aboutMeta.title },
+  description: aboutMeta.description,
   alternates: { canonical: "/about" },
-  openGraph: openGraph({
-    title: "About Onyxera Tech",
-    description:
-      "Learn about Onyxera Tech, our experience, approach and vision for helping businesses build better technology, automate work and achieve sustainable growth.",
-    url: "/about",
-  }),
+  openGraph: openGraph({ ...aboutMeta, url: "/about" }),
+  twitter: { card: "summary_large_image", ...aboutMeta },
 };
 
 export default function AboutPage() {
@@ -44,16 +25,31 @@ export default function AboutPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: graph(
-            pageSchema({
+        dangerouslySetInnerHTML={{ __html: graph([
+            ...pageSchema({
               path: "/about",
-              name: "About",
-              description:
-                "From websites and software to AI automation and performance marketing, Onyxera Tech connects technology with growth to help businesses scale smarter.",
+              name: aboutMeta.title,
+              description: aboutMeta.description,
               type: "AboutPage",
               crumbs: [{ label: "About", path: "/about" }],
             }),
-          ) }}
+            /* Only what the page shows: its six service areas. */
+            {
+              "@type": "ItemList",
+              "@id": `${site.url}/about#services`,
+              itemListElement: offerings.map((o, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                item: {
+                  "@type": "Service",
+                  name: o.title.replace(/^\d+\. /, ""),
+                  description: o.body,
+                  url: `${site.url}${o.href}`,
+                  provider: { "@id": ORG_ID },
+                },
+              })),
+            },
+          ]) }}
       />
       {/* ---------------- hero ---------------- */}
       <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
@@ -78,21 +74,26 @@ export default function AboutPage() {
             </nav>
           </Reveal>
         </div>
-        <div className="shell grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div className="shell">
           <div>
             <Reveal immediate>
               <span className="eyebrow">About Onyxera</span>
             </Reveal>
             {/* Unwrapped on purpose — see the note on the home page's h1. */}
-            <h1 className="mt-6 text-[clamp(2.5rem,6.4vw,4.75rem)] text-fg">
-              We Build It. Automate It.
-              <span className="accent-text"> Grow It.</span>
+            <h1 className="mt-6 max-w-4xl text-[clamp(2.25rem,4.8vw,3.75rem)] text-fg">
+              About Onyxera Tech:
+              <span className="accent-text"> Your Connected Technology Partner</span>
             </h1>
+          </div>
+
+          <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
             <Reveal delay={150} immediate>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-fg-muted">
-                From websites and software to AI automation and performance
-                marketing, we connect technology with growth to help businesses
-                scale smarter.
+              <p className="max-w-xl leading-relaxed text-fg-muted">
+                Onyxera Tech brings business understanding and technical expertise together to help organisations build better digital products, connect their operations and grow with confidence. Our work spans software and application development, ERP and CRM systems, AI automation, search visibility, digital marketing and cybersecurity.
+              </p>
+              <p className="mt-4 max-w-xl leading-relaxed text-fg-muted">
+                We believe technology should make your business easier to run, not more complicated. That is why we begin by understanding your goals, existing systems and the challenges behind your requirements. From an initial conversation to delivery and ongoing improvement, our focus is on building solutions that serve the business and the people using them.
               </p>
             </Reveal>
             <Reveal delay={220} immediate>
@@ -101,7 +102,7 @@ export default function AboutPage() {
                   Start a conversation
                 </ButtonLink>
                 <ButtonLink href="/services" variant="secondary" size="lg">
-                  See what we build
+                  Explore what we do
                 </ButtonLink>
               </div>
             </Reveal>
@@ -129,33 +130,29 @@ export default function AboutPage() {
               className="size-full object-cover"
             />
           </div>
+          </div>
         </div>
       </section>
 
-      {/* ---------------- stats ---------------- */}
       <section className="pb-16 md:pb-20">
         <div className="shell">
+          <h2 className="mb-8 text-center font-display text-2xl text-fg md:text-3xl">
+            Experience That Shapes the Way We Work
+          </h2>
           <MetricStrip metrics={aboutStats} />
         </div>
       </section>
 
-      {/* ---------------- vision ---------------- */}
       <section className="section border-t border-line">
         <div className="shell">
           <SectionHeading
-            eyebrow="Our story"
-            title={
-              <>
-                Built on experience.
-                <span className="accent-text"> Driven by one vision</span>.
-              </>
-            }
-            intro="More than 25 years of business experience, shaped across industries and borders, now brought together to make technology more useful, practical and human."
+            title={heading("Our Story: Built on Experience.", "Driven by One Vision.")}
+            introWide
+            intro="The story behind Onyxera Tech draws on more than 25 years of business experience across industries and markets. Building businesses, developing brands and working through operational challenges shaped our understanding of the gap between adopting technology and actually benefiting from it."
           />
 
-          {/* Four turning points, read as a sequence rather than four cards. */}
           <ol className="mt-16 grid gap-5 md:grid-cols-2">
-            {originStory.map((item, i) => (
+            {story.map((item, i) => (
               <Reveal key={item.marker} delay={i * 90} as="li" className="h-full">
                 <div className="card card-hover group relative h-full overflow-hidden p-8 md:p-9">
                   <span
@@ -164,15 +161,10 @@ export default function AboutPage() {
                   >
                     {item.marker}
                   </span>
-
                   <span className="relative grid size-12 place-items-center rounded-xl border border-line-strong bg-glass text-accent">
                     <item.icon className="size-5" strokeWidth={1.6} />
                   </span>
-
-                  <p className="relative mt-6 font-label text-[0.6875rem] tracking-[0.18em] text-accent-icon uppercase">
-                    {item.eyebrow}
-                  </p>
-                  <h3 className="relative mt-3 max-w-md font-display text-lg text-fg md:text-xl">
+                  <h3 className="relative mt-6 max-w-md font-display text-lg text-fg md:text-xl">
                     {item.title}
                   </h3>
                   <p className="relative mt-4 max-w-lg text-[0.9375rem] leading-relaxed text-fg-subtle">
@@ -185,46 +177,48 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ---------------- clients ---------------- */}
-      <ClientLogos label="Trusted by teams at" />
-
-      {/* ---------------- why us ---------------- */}
-      <section className="section">
+      <section className="section border-t border-line">
         <div className="shell">
-          {/* Title and intro are the client's own, from the About brief. The
-              previous pair ("How we think about the work" / "Six positions that
-              decide how every engagement runs — before a single line of code is
-              written") was written here rather than supplied.
-
-              The count is read off `services` rather than typed. The brief's
-              line said "Six disciplines" while the site ships five — the exact
-              drift src/lib/utils.ts documents from the last time website design
-              was folded into web applications. The cards below this heading are
-              differentiators, not services, so the number was never theirs. */}
           <SectionHeading
-            eyebrow="Why Onyxera"
-            title={
-              <>
-                Different expertise.
-                <span className="accent-text"> One connected team</span>.
-              </>
-            }
-            intro={`${titleCaseWord(numberWord(services.length))} disciplines, one partner bringing the right specialists together to build, optimise and grow your digital operation.`}
+            title={heading("Built on Purpose. Driven by Vision.", "Guided by Mission.")}
+          />
+          <Cards items={direction} />
+        </div>
+      </section>
+
+      <section className="section border-t border-line pb-10">
+        <div className="shell">
+          <SectionHeading
+            title={heading("Trusted by Teams", "Across Industries")}
+            introWide
+            intro="Our relationships reflect the variety of business challenges technology can solve, from content management and customer acquisition to software platforms and connected business operations."
+          />
+        </div>
+      </section>
+      <ClientLogos label="Trusted by teams at" />
+      <div className="shell pt-10 pb-16 text-center">
+        <ButtonLink href="/our-portfolio" variant="white">
+          Discover our project experience
+        </ButtonLink>
+      </div>
+
+      <section className="section border-t border-line">
+        <div className="shell">
+          <SectionHeading
+            title={heading("Why Onyxera Tech?", "Different Expertise, One Connected Team.")}
+            introWide
+            intro="The decisions made by a development team influence marketing performance. The systems used to manage customer enquiries affect sales and operations. The way those systems are integrated affects security and long-term maintenance. We approach these decisions as connected parts of a business, not isolated technical tasks."
           />
 
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {differentiators.map((d, i) => (
-              <Reveal key={d.title} delay={i * 70} className="h-full">
+            {reasons.map((d, i) => (
+              <Reveal key={d.title} delay={(i % 3) * 70} className="h-full">
                 <div className="card card-hover card-glow group h-full p-7">
-                  <span className="grid size-11 place-items-center rounded-xl border border-line-strong bg-glass text-accent transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:border-accent-icon/50 group-hover:bg-blue-400/12">
+                  <span className="grid size-11 place-items-center rounded-xl border border-line-strong bg-glass text-accent">
                     <d.icon className="size-5" strokeWidth={1.6} />
                   </span>
-                  <h3 className="mt-6 font-sans text-base font-semibold text-fg">
-                    {d.title}
-                  </h3>
-                  <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-fg-subtle">
-                    {d.body}
-                  </p>
+                  <h3 className="mt-6 font-sans text-base font-semibold text-fg">{d.title}</h3>
+                  <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-fg-subtle">{d.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -232,56 +226,103 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ---------------- what we build ---------------- */}
-      <section className="section border-t border-line pb-0">
-        <div className="shell">
-          {/* The brief punctuates this heading as a question ("What We Build &
-              Deliver?"), so it is kept as written rather than normalised to a
-              full stop. */}
-          <SectionHeading
-            eyebrow="What we do"
-            title={
-              <>
-                What we build
-                <span className="accent-text"> &amp; deliver</span>?
-              </>
-            }
-            intro="Web, software, AI automation and marketing solutions designed around real business needs, built to improve performance and drive sustainable growth."
-          />
-        </div>
-        {/* Each card links through to its own service page. */}
-        <ServicesGrid withHeading={false} className="pt-10" />
-      </section>
-
-      {/* ---------------- process ---------------- */}
       <section className="section border-t border-line">
         <div className="shell">
           <SectionHeading
-            eyebrow="How we work"
-            title={
-              <>
-                From idea
-                <span className="accent-text"> to execution</span>.
-              </>
-            }
-            intro="A clear four step process designed to turn business challenges into practical solutions and measurable results."
+            title={heading("The Expertise", "Behind Our Work")}
+            introWide
+            intro="Our strength comes from connecting different professional disciplines around a shared understanding of the client's requirements. Each area contributes a distinct perspective to the planning, delivery and improvement of digital solutions."
+          />
+          <Cards items={disciplines} />
+          <Closing text="These capabilities are supported by a shared approach to communication, documentation and project delivery. We work with the relevant specialists according to the agreed scope, rather than applying a single technical approach to every engagement." />
+        </div>
+      </section>
+
+      <section className="section border-t border-line">
+        <div className="shell">
+          <SectionHeading
+            title={heading("What We Build", "& Deliver")}
+            introWide
+            intro="Our services are organised around six complementary areas. Each addresses a different part of a business's digital operation, while remaining connected to the others."
+          />
+          <Cards items={offerings} />
+          <Reveal>
+            <div className="card mt-10 px-7 py-10 text-center">
+              <h3 className="font-display text-xl text-fg">Not Sure Which Service You Need?</h3>
+              <p className="mx-auto mt-3 max-w-3xl leading-relaxed text-fg-muted">
+                You do not have to decide on a technology or service before speaking with us. Explain what you want to improve, what is causing difficulty and what you have already tried. We can help identify a useful starting point.
+              </p>
+              <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <ButtonLink href="/contact">Discuss your requirements</ButtonLink>
+                <ButtonLink href="/services" variant="white">Explore all six service areas</ButtonLink>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section border-t border-line">
+        <div className="shell">
+          <SectionHeading
+            title={heading("Experience Demonstrated", "Through Real Projects")}
+            introWide
+            intro="A useful way to understand our approach is to look at the problems clients brought to us and the work carried out in response. Our portfolio covers development, search, business operations, automation, marketing and security across different industries."
+          />
+          <Cards items={projects} />
+          <Closing
+            text="Each engagement has different requirements and constraints. The results of a particular project should not be treated as a guarantee for another business. We encourage prospective clients to explore the relevant case studies and discuss how the approach could apply to their situation."
+            href="/our-portfolio"
+            label="View our full portfolio"
+          />
+        </div>
+      </section>
+
+      <section className="section border-t border-line">
+        <div className="shell">
+          <SectionHeading
+            title={heading("How We Work:", "From Idea to Execution")}
+            introWide
+            intro="We use a four-stage delivery process to turn business requirements into agreed work. It helps maintain clarity about the problem, the scope and the responsibilities at each stage."
           />
           <div className="mt-16">
-            <ProcessSteps steps={deliveryProcess} />
+            <ProcessSteps steps={steps} />
           </div>
         </div>
       </section>
 
-      {/* ---------------- cta ---------------- */}
+      <section className="section border-t border-line">
+        <div className="shell">
+          <SectionHeading
+            title={heading("A Connected Approach to", "Client Trust and Global Presence")}
+            introWide
+            intro="Trust is built through clear responsibilities, open communication and the ability to understand what has been delivered. We aim to make the relationship straightforward from the first conversation, whether the work involves a single service or a longer-term digital partnership."
+          />
+          <Cards items={trust} />
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {locations.map((l) => (
+              <li key={l.country} className="card p-7">
+                <p className="font-semibold text-fg">{l.country}</p>
+                <p className="mt-2 text-[0.9375rem] text-fg-body">{l.address}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col items-center gap-3 text-center text-fg-body">
+            <p>
+              Email:{" "}
+              <a href={`mailto:${site.email}`} className="text-(--accent-text) underline underline-offset-4">{site.email}</a>
+            </p>
+            <p>
+              Phone:{" "}
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-(--accent-text) underline underline-offset-4">{site.phone}</a>
+            </p>
+            <ButtonLink href="/contact" variant="white">See our contact details</ButtonLink>
+          </div>
+        </div>
+      </section>
+
       <CtaBand
-        eyebrow="Say hello"
-        title={
-          <>
-            Have a problem
-            <span className="accent-text"> worth solving</span>?
-          </>
-        }
-        intro="Whether you need a website, software, AI automation, SEO or a complete digital growth solution, start with the problem."
+        title={heading("Have a Problem", "Worth Solving?")}
+        intro="Whether you are planning a new digital product, improving the way your business operates or looking for a more connected approach to growth, begin with the challenge rather than the technology. Tell us what you are trying to achieve. We will help you understand the options, identify the right starting point and discuss a practical next step."
         primaryLabel="Start a project"
         secondaryHref="/our-portfolio"
         secondaryLabel="See what we build"

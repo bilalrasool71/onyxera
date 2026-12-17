@@ -292,11 +292,11 @@ const faqsRight = [
   },
   {
     q: "Can Odoo integrate with our existing systems?",
-    a: "Yes. Odoo can be connected with websites, ecommerce platforms, payment systems, CRM tools, accounting systems and other [business applications](/services/development-solutions). We assess your current technology first and recommend integrations where they genuinely improve your workflows.",
+    a: "Yes. Odoo can be connected with websites, ecommerce platforms, payment systems, CRM tools, accounting systems and other [business applications](/services/software-application-development). We assess your current technology first and recommend integrations where they genuinely improve your workflows.",
   },
   {
     q: "Do we need to customise Odoo for our business?",
-    a: "Not necessarily. We first configure Odoo using its existing capabilities and only recommend [custom development](/services/development-solutions) where your requirements cannot be handled effectively through standard functionality or sensible configuration. This helps control cost, complexity and future maintenance.",
+    a: "Not necessarily. We first configure Odoo using its existing capabilities and only recommend [custom development](/services/software-application-development) where your requirements cannot be handled effectively through standard functionality or sensible configuration. This helps control cost, complexity and future maintenance.",
   },
 ];
 
@@ -452,7 +452,7 @@ export default function OdooPage() {
                     not defined in any stylesheet, so it rendered as plain
                     text. Styled here in this page's own blue. */}
                 <Link
-                  href="/services/automation"
+                  href="/services/ai-automation-integration"
                   className="text-[#1a6df5] underline underline-offset-4 transition-colors duration-300 hover:text-[#0b1f33]"
                 >
                   CRM

@@ -307,16 +307,18 @@ export function ContactForm() {
           <label htmlFor="message" className={labelClass}>
             What are you trying to solve? *
           </label>
+          <p id="message-help" className="mb-3 text-sm leading-relaxed text-fg-subtle">
+            Tell us what is happening, what you have already tried and what a successful outcome would look like. You can also include your current website, existing systems or preferred timeframe if relevant.
+          </p>
           <textarea
             id="message"
             name="message"
             rows={5}
-            placeholder="The messy version is fine. What is happening, what have you already tried, and what would a good outcome look like?"
+            aria-describedby={errors.message ? "message-error" : "message-help"}
             ref={(el) => {
               fields.current.message = el;
             }}
             aria-invalid={Boolean(errors.message)}
-            aria-describedby={errors.message ? "message-error" : undefined}
             className={cn(
               fieldClass,
               "resize-y",
@@ -331,15 +333,18 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        {/* The old line promised a reply "within four business hours". Nothing
-            on the site supports that figure, so it is gone rather than
-            restated with a different invented number. */}
-        <p className="max-w-xs text-xs leading-relaxed text-fg-faint">
-          Your message comes straight to the team. No mailing list, no sequence.
+      <p className="mt-5 text-xs leading-relaxed text-fg-subtle">
+        Please avoid including passwords, confidential customer information or sensitive business documents in your initial enquiry.
+      </p>
+
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-xs text-xs leading-relaxed text-fg-subtle">
+          Your message goes to our team so we can respond to your enquiry. Read our{" "}
+          <a href="/privacy-policy" className="underline underline-offset-4 hover:text-accent">Privacy Policy</a>{" "}
+          for information about how we handle your personal information.
         </p>
         <Button type="submit" size="lg" withArrow disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send message"}
+          {status === "sending" ? "Sending…" : "Send Your Enquiry"}
         </Button>
       </div>
 

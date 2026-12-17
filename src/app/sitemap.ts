@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/lib/data/services";
 import { caseStudies } from "@/lib/data/case-studies";
+import { docPages } from "@/lib/data/doc-pages";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -41,14 +42,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const serviceRoutes = services.map((s) => ({
+  /* The pages written from the client's document, other than /services. */
+  const childRoutes = docPages.slice(1).map((p) => ({
+    url: `${site.url}${p.path}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  /* Those with a document page of their own are already in the list above. */
+  const serviceRoutes = services.filter((s) => !docPages.some((p) => p.path === `/services/${s.slug}`)).map((s) => ({
     url: `${site.url}/services/${s.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.9,
   }));
 
 
-  return [...staticRoutes, ...serviceRoutes, ...caseStudyRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...childRoutes, ...caseStudyRoutes];
 }
 
 /* Required by `output: "export"` — emitted as a file at build time. */

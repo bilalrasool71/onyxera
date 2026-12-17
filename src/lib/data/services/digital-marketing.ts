@@ -3,9 +3,9 @@ import { LineChart, Megaphone, MousePointerClick, Search, Target, Users } from "
 
 export const digital_marketing: Service = /* ------------------------------------------------------------------ */
   {
-    slug: "digital-marketing",
+    slug: "digital-marketing-growth",
     name: "Digital Marketing",
-    navLabel: "Digital Marketing",
+    navLabel: "Digital Marketing & Growth",
     icon: Megaphone,
     tagline: "From clicks to customers",
     summary:

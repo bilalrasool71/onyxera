@@ -3,9 +3,9 @@ import { ClipboardCheck, Eye, FileSearch, Fingerprint, Lock, ShieldCheck, Siren 
 
 export const cyber_security: Service = /* ------------------------------------------------------------------ */
   {
-    slug: "cyber-security",
+    slug: "cybersecurity-data-protection",
     name: "Cyber Security",
-    navLabel: "Cyber Security",
+    navLabel: "Cybersecurity & Data Protection",
     icon: ShieldCheck,
     tagline: "Find it before someone else does",
     summary:

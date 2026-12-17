@@ -244,7 +244,7 @@ const PHASE_ICONS = [PhoneCall, ClipboardList, Hammer, Rocket, LifeBuoy, Check];
 export function ProcessSteps({
   steps,
 }: {
-  steps: { title: string; body: string; duration: string }[];
+  steps: { title: string; body: ReactNode; duration: string }[];
 }) {
   return (
     <ol className="relative grid gap-5 md:grid-cols-2 xl:grid-cols-4">
@@ -343,12 +343,15 @@ export function FaqSection({
               {title}
             </h2>
           </Reveal>
-          <Reveal delay={150}>
-            <p className="mt-5 text-fg-muted">
-              {intro ??
-                "If something is not answered here, ask us directly. You will get a straight answer rather than a sales call."}
-            </p>
-          </Reveal>
+          {/* `intro=""` leaves the line out, for pages whose copy has none. */}
+          {intro !== "" && (
+            <Reveal delay={150}>
+              <p className="mt-5 text-fg-muted">
+                {intro ??
+                  "If something is not answered here, ask us directly. You will get a straight answer rather than a sales call."}
+              </p>
+            </Reveal>
+          )}
           <Reveal delay={220}>
             <a
               href={`mailto:${site.email}`}

@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroVisual } from "@/components/sections/HeroVisual";
 import { MetricStrip } from "@/components/sections/Shared";
+import { serviceShortcuts } from "@/lib/data/home";
 
 /* NOTE: the same four figures are also declared in src/lib/data/agency.ts
    (agencyStats, aboutStats) and src/app/our-portfolio/page.tsx. They are the client's
@@ -48,15 +50,22 @@ export function Hero() {
                 Performance and 1.1s of LCP. The stagger around it does the
                 work; the headline is simply already there. */}
             <h1 className="mt-7 text-[clamp(2.5rem,6.4vw,4.75rem)] text-fg">
-              Websites That Work. Software That Scales.
-              <span className="accent-text"> Automation That Delivers</span>.
+              Digital Solutions Built for
+              <span className="accent-text"> Smarter Business Growth</span>
             </h1>
 
             <Reveal delay={180} immediate>
               <p className="mt-7 max-w-xl text-base leading-relaxed text-fg-muted md:text-lg">
-                From web applications and website design to SEO, digital marketing,
-                automation and cybersecurity, we bring every digital capability
-                together to help your business grow.
+                Your website, software, business systems and marketing should work
+                towards the same goals. Onyxera Tech brings software development, ERP
+                and CRM implementation, AI automation services, SEO, digital marketing
+                and cybersecurity together to help your business operate more
+                efficiently, reach the right customers and grow with confidence.
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted">
+                Whether you are building something new, improving an existing system
+                or connecting tools that no longer work well together, we start with
+                the business problem and build the right solution around it.
               </p>
             </Reveal>
 
@@ -69,9 +78,22 @@ export function Hero() {
                   Start a project
                 </ButtonLink>
                 <ButtonLink href="/our-portfolio" size="lg" variant="white">
-                  See what we build
+                  Explore our work
                 </ButtonLink>
               </div>
+            </Reveal>
+            <Reveal delay={320} immediate>
+              <nav aria-label="Service shortcuts" className="mt-8 flex flex-wrap gap-2">
+                {serviceShortcuts.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="rounded-full border border-line-strong bg-glass px-3.5 py-1.5 font-label text-xs text-fg-body transition-colors hover:text-accent"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
             </Reveal>
           </div>
 
@@ -103,7 +125,10 @@ export function Hero() {
             replace (see the comment in Shared.tsx). It also diverged on figure
             size, label tier and padding, so the same 4-up stat pattern read two
             different ways on one site. One component now, one rendering. */}
-        <MetricStrip metrics={proofPoints} className="mt-20 md:mt-24" />
+        <h2 className="mt-20 text-center text-[clamp(1.5rem,3vw,2.25rem)] text-fg md:mt-24">
+          Experience That Supports Real Business Growth
+        </h2>
+        <MetricStrip metrics={proofPoints} className="mt-8" />
       </div>
     </section>
   );

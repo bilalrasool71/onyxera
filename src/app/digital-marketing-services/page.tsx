@@ -409,7 +409,7 @@ const faqsLeft = [
   },
   {
     q: "Can you improve our visibility in AI Search?",
-    a: "We help your business become more discoverable across AI powered search experiences by making your content clear, consistent and useful. Read more about our [SEO and AI SEO services](/services/seo-and-ai-seo).",
+    a: "We help your business become more discoverable across AI powered search experiences by making your content clear, consistent and useful. Read more about our [SEO and AI SEO services](/services/seo-search-visibility).",
   },
   {
     q: "Do you also provide SEO?",
@@ -433,7 +433,7 @@ const faqsRight = [
   },
   {
     q: "Can you work with our existing website?",
-    a: "Yes. We start with the website you already have and recommend changes only where they will improve results. If it needs more than that, see our [development solutions](/services/development-solutions).",
+    a: "Yes. We start with the website you already have and recommend changes only where they will improve results. If it needs more than that, see our [development solutions](/services/software-application-development).",
   },
   {
     /* PAA */
@@ -545,7 +545,7 @@ function Flow({ steps, cols }: { steps: Step[]; cols: string }) {
   );
 }
 
-const MARKETING = getService("digital-marketing")!;
+const MARKETING = getService("digital-marketing-growth")!;
 
 export default function DigitalMarketingPlatformPage() {
   return (
@@ -945,7 +945,7 @@ export default function DigitalMarketingPlatformPage() {
       </section>
 
       {/* ---------------- tools & stack ----------------
-          The same band as /services/digital-marketing, fed from that
+          The same band as /services/digital-marketing-growth, fed from that
           service's own list. Placed after the process, as on the other
           platform pages. */}
       <StackBand stack={MARKETING.stack} intro={MARKETING.stackIntro} />

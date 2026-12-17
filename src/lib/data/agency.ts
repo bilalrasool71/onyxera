@@ -1,16 +1,10 @@
 import {
   ClipboardList,
   Compass,
-  Globe2,
   Handshake,
-  Layers,
   MessagesSquare,
   Ruler,
   ShieldCheck,
-  Sparkles,
-  Target,
-  Users,
-  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -55,32 +49,32 @@ export const principles: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: Compass,
     title: "Strategy Before Execution",
-    body: "We understand the business, the problem and the goal before we start building.",
+    body: "We understand your business, audience, existing systems and goals before recommending technology or starting a campaign. Every project begins with a clear reason for doing the work.",
   },
   {
     icon: Ruler,
-    title: "Simple Is Better",
-    body: "We avoid unnecessary complexity and focus on what your business actually needs.",
+    title: "Keep the Solution Simple",
+    body: "We avoid unnecessary features, tools and complexity. Our recommendations focus on what solves the problem today while leaving room for the business to grow tomorrow.",
   },
   {
     icon: MessagesSquare,
-    title: "Talk To The Experts",
-    body: "You work directly with the people planning and delivering your project.",
+    title: "Work Directly with the Experts",
+    body: "Speak with the people planning and delivering your project. Development, automation, marketing and security expertise are connected so decisions are made with the wider business impact in mind.",
   },
   {
     icon: ClipboardList,
-    title: "Clear Progress",
-    body: "You always know what we are working on, what is next and what has been delivered.",
+    title: "Clear Communication and Progress",
+    body: "You know what is being worked on, what has been delivered and what comes next. We explain technical decisions in practical terms and keep priorities visible throughout the engagement.",
   },
   {
     icon: ShieldCheck,
     title: "You Own What We Build",
-    body: "Your website, software, accounts, data and digital assets remain yours.",
+    body: "Your website, software, accounts, data and digital assets remain yours. We work towards a clear handover so you can understand, operate and continue developing the solution.",
   },
   {
     icon: Handshake,
-    title: "We Tell You What You Need To Hear",
-    body: "If something is unnecessary, we will say so instead of selling you more work.",
+    title: "Recommendations That Put Your Business First",
+    body: "If a simpler solution works, we will recommend it. If a service is unnecessary, we will tell you. The objective is to make the right decision for your business, not to sell more work.",
   },
 ];
 
@@ -100,22 +94,22 @@ export const principles: { icon: LucideIcon; title: string; body: string }[] = [
 export const engagementSteps = [
   {
     title: "Understand",
-    body: "Goals, challenges, audience, existing systems and priorities are reviewed to define what actually needs to be solved.",
+    body: "We review your business goals, audience, current technology, challenges and priorities. Together, we identify what needs to be solved and how success should be measured.",
     duration: "Step 01",
   },
   {
     title: "Plan",
-    body: "We recommend the right approach, define deliverables, timelines and priorities, and give you a clear path forward.",
+    body: "We recommend the approach, define the project scope, agree deliverables and outline realistic timelines and dependencies. You get a clear path forward before implementation begins.",
     duration: "Step 02",
   },
   {
     title: "Build & Execute",
-    body: "Our specialists design, develop, automate, optimise or launch with clear communication and progress throughout.",
+    body: "Our specialists design, develop, integrate, automate or optimise the agreed solution. We test the work, communicate progress and make adjustments as requirements become clearer.",
     duration: "Step 03",
   },
   {
     title: "Launch & Grow",
-    body: "Once live, we measure performance, refine what matters and provide ongoing support to help the solution keep delivering value.",
+    body: "We prepare the solution for launch, review performance and provide the agreed handover and ongoing support. We use results and feedback to identify further improvements.",
     duration: "Step 04",
   },
 ];
@@ -161,23 +155,20 @@ export const generalFaqs = [
   },
   {
     q: "Can security be considered before we launch a new digital product?",
-    a: "Yes. [Security](/services/cyber-security) can be considered during planning and development, with access controls, application testing and infrastructure reviews helping identify risks before they become expensive problems for you.",
+    a: "Yes. [Security](/services/cybersecurity-data-protection) can be considered during planning and development, with access controls, application testing and infrastructure reviews helping identify risks before they become expensive problems for you.",
   },
 ];
 
-/* The contact form's "What do you need?" list: the five services first, then
-   the four platforms the Platforms menu carries, so someone who came for
-   GoHighLevel or Odoo can say so instead of settling for "Not sure yet".
-   Both names are the navigation's own, word for word — the list said "Web
-   Application" and "Website Design" long after the two were folded into
-   development solutions, which is why firebase.json redirects both of their
-   old service routes. */
+/* The contact form's "What do you need?" list: the six services first, under
+   the navigation's own names, then the four platforms, so someone who came for
+   GoHighLevel or Odoo can say so instead of settling for "Not sure yet". */
 export const contactReasons = [
-  "Development Solutions",
-  "SEO",
-  "Digital Marketing",
-  "Automation",
-  "Cyber Security",
+  "Software & App Development",
+  "ERP, CRM & Business Systems",
+  "AI & Automation",
+  "SEO & Search Visibility",
+  "Digital Marketing & Growth",
+  "Cybersecurity & Data Protection",
   "GoHighLevel (GHL)",
   "Odoo Business Systems",
   "Frappe / ERPNext",
@@ -197,114 +188,6 @@ export const aboutStats = [
   { value: "140+", label: "Projects delivered" },
   { value: "94%", label: "Clients who return" },
   { value: "20+", label: "Specialists on the team" },
-];
-
-/**
- * The origin story, told as four turning points rather than a wall of prose.
- * Markers, eyebrows, titles and bodies are all the client's, from the About
- * brief; only the icons are ours, since the brief supplies no imagery.
- */
-export const originStory: {
-  marker: string;
-  eyebrow: string;
-  title: string;
-  body: string;
-  icon: LucideIcon;
-}[] = [
-  {
-    marker: "01",
-    eyebrow: "25+ Years",
-    title: "Experience shaped the way we think.",
-    body: "Years spent building businesses, developing brands and solving real operational challenges showed us that technology only creates value when it serves the business behind it.",
-    icon: Compass,
-  },
-  {
-    marker: "02",
-    eyebrow: "The Realisation",
-    title: "Technology needs understanding, not just implementation.",
-    body: "Working across Singapore and other markets revealed a common gap: businesses were adopting technology without always getting the guidance, support or outcomes they actually needed.",
-    icon: Globe2,
-  },
-  {
-    marker: "03",
-    eyebrow: "The Beginning",
-    title: "Two journeys came together.",
-    body: "Different experiences, industries and perspectives led to one shared vision: create a digital partner that listens first, recommends honestly and builds around what the business truly needs.",
-    icon: Handshake,
-  },
-  {
-    marker: "04",
-    eyebrow: "Onyxera Today",
-    title: "Technology built around people and progress.",
-    body: "From websites and software to AI, automation, marketing and cybersecurity, Onyxera brings connected expertise together to help businesses work smarter, grow confidently and prepare for what's next.",
-    icon: Sparkles,
-  },
-];
-
-/**
- * "Different expertise. One connected team." — the six headings and one-line
- * descriptions the About brief supplies, in its order and wording. Icons are
- * ours; the brief supplies none.
- */
-export const differentiators: { title: string; body: string; icon: LucideIcon }[] = [
-  {
-    title: "Business Problem Before Technology",
-    body: "Solve the right problem before choosing the technology.",
-    icon: Compass,
-  },
-  {
-    title: "One Team, Connected Expertise",
-    body: "Multiple disciplines, one team and one clear direction.",
-    icon: Users,
-  },
-  {
-    title: "Technology Built for Outcomes",
-    body: "Every solution is built around a measurable business goal.",
-    icon: Target,
-  },
-  {
-    title: "Automation Without Unnecessary Complexity",
-    body: "Automate more without making your business harder to manage.",
-    icon: Workflow,
-  },
-  {
-    title: "Built to Scale, Not Rebuild",
-    body: "Flexible technology designed to grow with your business.",
-    icon: Layers,
-  },
-  {
-    title: "Advice You Can Actually Act On",
-    body: "Clear recommendations that turn into practical next steps.",
-    icon: MessagesSquare,
-  },
-];
-
-/**
- * "From Idea to Execution" — the About page's four steps, in the brief's
- * wording. `ProcessSteps` requires a `duration` chip; the brief gives no
- * timeframes, so it carries the step's position rather than an invented figure.
- */
-export const deliveryProcess = [
-  {
-    title: "Understand",
-    body: "Goals, challenges, audience, existing systems and priorities are reviewed to define what actually needs to be solved.",
-    duration: "Step 01",
-  },
-  {
-    title: "Plan",
-    body: "We recommend the right approach, define deliverables, timelines and priorities, and give you a clear path forward.",
-    duration: "Step 02",
-  },
-  {
-    title: "Build & Execute",
-    body: "Our specialists design, develop, automate, optimise or launch with clear communication and progress throughout.",
-    duration: "Step 03",
-  },
-  {
-    title: "Launch & Grow",
-    body: "Once live, we measure performance, refine what matters and provide ongoing support to help the solution keep delivering value.",
-    duration: "Step 04",
-  },
 ];
 
 /**
@@ -366,26 +249,34 @@ export const clientStories: {
 export const homeFaqs = [
   {
     q: "Can you build a web application around our existing business processes?",
-    a: "Yes. We can work with your existing systems, workflows and requirements to build a web application that fits how your business actually operates.",
+    a: "Yes. We review the way your team currently works, the systems you rely on and the problems you need to solve. We can then design and develop a custom web application, portal or dashboard that integrates with suitable existing tools and supports your workflows.",
   },
   {
     q: "Can you redesign our website without starting everything from scratch?",
-    a: "Absolutely. We can assess the existing website, identify what is working and what is holding it back, then improve the design, experience and performance where it matters.",
+    a: "Yes. We first assess your existing website, content, performance and technical setup. Where parts of the site are already working well, we can retain them and focus the redesign on improvements to usability, accessibility, performance, content structure and conversion opportunities.",
   },
   {
     q: "How long does it take to see results from SEO?",
-    a: "SEO is a long term growth channel, and results depend on your market, competition and starting point. We focus on building sustainable visibility rather than chasing short term rankings.",
+    a: "SEO is a long-term investment. Technical improvements can be visible earlier, but meaningful changes in rankings, qualified traffic and enquiries depend on the website's starting point, competition and the work required. We set realistic expectations and monitor progress rather than promising specific rankings.",
   },
   {
     q: "Can you manage both Google Ads and Meta Ads for our business?",
-    a: "Yes. We can manage the strategy, campaigns, creative, tracking and optimisation across Google and Meta, with the focus on qualified leads and measurable business results.",
+    a: "Yes. We can plan, launch and optimise campaigns across Google and Meta, including audience strategy, creative, tracking and landing page recommendations. We focus on qualified leads and business outcomes, not clicks alone.",
   },
   {
     q: "What parts of our business can you automate?",
-    a: "Usually the repetitive work: lead capture, CRM updates, follow ups, reporting, data movement and internal workflows. We identify the highest value opportunities before recommending what to automate.",
+    a: "Common opportunities include lead capture, CRM updates, follow-ups, reporting, approvals, document processing and moving information between tools. We assess the process, its frequency and the potential value before recommending an automation approach.",
   },
   {
-    q: "How do we know if our website or systems are actually secure?",
-    a: "We assess your existing setup for vulnerabilities, configuration issues and potential risks, then provide clear recommendations on what needs attention and why.",
+    q: "How do we know if our website or business systems are secure?",
+    a: "We review the relevant applications, infrastructure, configurations and access controls within an agreed scope. Security assessments and authorised testing can identify weaknesses and help prioritise fixes. No system is completely risk-free, so ongoing reviews are important.",
+  },
+  {
+    q: "Can you implement ERP and CRM systems without replacing our existing software?",
+    a: "In many cases, yes. We review the current systems, data and integrations before recommending a solution. Where it makes sense, we connect existing tools, migrate relevant data or introduce new ERP or CRM functionality in stages rather than replacing everything at once.",
+  },
+  {
+    q: "Do you provide support after a project goes live?",
+    a: "Yes. Ongoing support depends on the scope of your engagement. We can help monitor performance, maintain integrations, resolve issues and plan improvements after launch, with clear responsibilities and support arrangements agreed in advance.",
   },
 ];
