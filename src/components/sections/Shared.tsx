@@ -552,7 +552,7 @@ export function CtaBand({
 }: {
   eyebrow?: string;
   title?: ReactNode;
-  intro?: string;
+  intro?: ReactNode;
   primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;

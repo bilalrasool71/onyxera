@@ -17,6 +17,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ProofGallery } from "@/components/sections/ProofGallery";
 import { ButtonLink } from "@/components/ui/Button";
 import { caseStudies, getCaseStudy } from "@/lib/data/case-studies";
+import { CaseDocPage, caseDocMetadata } from "@/components/sections/CaseDocPage";
+import { caseDocs } from "@/lib/data/doc-cases";
 import { getService } from "@/lib/data/services";
 import { cn, numberWord, titleCaseWord } from "@/lib/utils";
 import { openGraph, site } from "@/lib/site";
@@ -42,6 +44,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/our-portfolio/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const doc = caseDocs.find((p) => p.path === `/our-portfolio/${slug}`);
+  if (doc) return caseDocMetadata(doc);
   const study = getCaseStudy(slug);
   if (!study) return {};
 
@@ -61,6 +65,8 @@ export async function generateMetadata({
 
 export default async function CaseStudyPage({ params }: PageProps<"/our-portfolio/[slug]">) {
   const { slug } = await params;
+  const doc = caseDocs.find((p) => p.path === `/our-portfolio/${slug}`);
+  if (doc) return <CaseDocPage page={doc} />;
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
