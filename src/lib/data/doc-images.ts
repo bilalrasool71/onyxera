@@ -8,7 +8,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/services/digital-services.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Digital Services – Onyxera Tech"
     },
     "sections": {
@@ -30,7 +30,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/software-application-development/software-application-development.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Software Application Development – Onyxera Tech"
     },
     "sections": {
@@ -46,7 +46,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/web-development/web-development.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Web Development – Onyxera Tech"
     },
     "sections": {
@@ -68,7 +68,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/mobile-app-development/mobile-app-development.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Mobile app Development – Onyxera Tech"
     },
     "sections": {
@@ -90,7 +90,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/custom-software-development/custom-software-development.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Custom Software Development – Onyxera Tech"
     },
     "sections": {
@@ -106,7 +106,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/ecommerce-development/ecommerce-development.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "eCommerce Development – Onyxera Tech"
     },
     "sections": {
@@ -128,7 +128,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/api-software-integration/api-software-integration.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "API Software Integration – Onyxera Tech"
     },
     "sections": {
@@ -144,7 +144,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/erp-crm-business-systems/erp-crm-business-systems.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "ERP CRM Business Systems – Onyxera Tech"
     },
     "sections": {
@@ -160,7 +160,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/erp-implementation/erp-implementation.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "ERP Implementation – Onyxera Tech"
     },
     "sections": {
@@ -182,7 +182,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/odoo-erp/odoo-erp.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Odoo ERP – Onyxera Tech"
     },
     "sections": {
@@ -198,7 +198,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/frappe-erpnext/frappe-erpnext.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Frappe Erpnext – Onyxera Tech"
     },
     "sections": {
@@ -214,7 +214,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/crm-solutions/crm-solutions.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "CRM Solutions – Onyxera Tech"
     },
     "sections": {
@@ -230,7 +230,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/gohighlevel/gohighlevel.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "GoHighLevel – Onyxera Tech"
     },
     "sections": {
@@ -246,7 +246,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/business-management-systems/business-management-systems.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Business Management Systems – Onyxera Tech"
     },
     "sections": {
@@ -262,7 +262,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/ai-automation-integration/ai-automation-integration.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "AI Automation Integration – Onyxera Tech"
     },
     "sections": {
@@ -278,7 +278,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/ai-automation/ai-automation.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "AI Automation – Onyxera Tech"
     },
     "sections": {
@@ -300,7 +300,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/business-process-automation/business-process-automation.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Business Process Automation – Onyxera Tech"
     },
     "sections": {
@@ -316,7 +316,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/rpa/robotic-process-automation.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Robotic Process Automation – Onyxera Tech"
     },
     "sections": {
@@ -332,7 +332,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/workflow-automation/workflow-automation.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Workflow Automation – Onyxera Tech"
     },
     "sections": {
@@ -354,7 +354,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/system-integration/system-integration.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "System Integration – Onyxera Tech"
     },
     "sections": {
@@ -370,7 +370,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/customer-engagement-automation/customer-engagement-automation.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Customer Engagement Automation – Onyxera Tech"
     },
     "sections": {
@@ -386,7 +386,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/seo-search-visibility/seo-search-visibility.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "SEO Search Visibility – Onyxera Tech"
     },
     "sections": {
@@ -402,7 +402,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/technical-seo/technical-seo.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Technical SEO – Onyxera Tech"
     },
     "sections": {
@@ -418,7 +418,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/on-page-seo/on-page-seo.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "On Page SEO – Onyxera Tech"
     },
     "sections": {
@@ -434,7 +434,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/off-page-seo/off-page-seo.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Off Page SEO – Onyxera Tech"
     },
     "sections": {
@@ -450,7 +450,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/local-seo/local-seo.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Local SEO – Onyxera Tech"
     },
     "sections": {
@@ -472,7 +472,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/ecommerce-seo/ecommerce-seo.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "eCommerce SEO – Onyxera Tech"
     },
     "sections": {
@@ -488,7 +488,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/ai-seo-aeo-geo/ai-seo-aeo-and-geo.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "AI SEO, AEO & GEO – Onyxera Tech"
     },
     "sections": {
@@ -504,7 +504,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/international-seo/international-seo.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "International SEO – Onyxera Tech"
     },
     "sections": {
@@ -520,7 +520,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/digital-marketing-growth/digital-marketing-growth.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Digital Marketing Growth – Onyxera Tech"
     },
     "sections": {
@@ -536,7 +536,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/paid-advertising/paid-advertising.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Paid Advertising – Onyxera Tech"
     },
     "sections": {
@@ -558,7 +558,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/social-media-marketing/social-media-marketing.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Social Media Marketing – Onyxera Tech"
     },
     "sections": {
@@ -574,7 +574,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/content-marketing/content-marketing.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Content Marketing – Onyxera Tech"
     },
     "sections": {
@@ -590,7 +590,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/email-sms-marketing/email-sms-marketing.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Email SMS Marketing – Onyxera Tech"
     },
     "sections": {
@@ -612,7 +612,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/conversion-rate-optimization/conversion-rate-optimization.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Conversion Rate Optimization – Onyxera Tech"
     },
     "sections": {
@@ -628,7 +628,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/performance-marketing/performance-marketing.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Performance Marketing – Onyxera Tech"
     },
     "sections": {
@@ -644,7 +644,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/cybersecurity-data-protection/cybersecurity-data-protection.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Cybersecurity Data Protection – Onyxera Tech"
     },
     "sections": {
@@ -660,7 +660,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/security-assessment/security-assessment.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Security Assessment – Onyxera Tech"
     },
     "sections": {
@@ -676,7 +676,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/penetration-testing/penetration-testing.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Penetration Testing – Onyxera Tech"
     },
     "sections": {
@@ -692,7 +692,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/application-security/application-security.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Application Security – Onyxera Tech"
     },
     "sections": {
@@ -708,7 +708,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/cloud-security/cloud-security.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Cloud Security – Onyxera Tech"
     },
     "sections": {
@@ -724,7 +724,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/identity-access-management/identity-access-management.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Identity Access Management – Onyxera Tech"
     },
     "sections": {
@@ -740,7 +740,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/governance-compliance/governance-compliance.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Governance Compliance – Onyxera Tech"
     },
     "sections": {
@@ -756,7 +756,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
     "hero": {
       "src": "/images/services/monitoring-incident-response/monitoring-incident-response.webp",
       "width": 1200,
-      "height": 628,
+      "height": 960,
       "alt": "Monitoring Incident Response – Onyxera Tech"
     },
     "sections": {

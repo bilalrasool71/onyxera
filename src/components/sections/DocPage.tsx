@@ -20,7 +20,7 @@ import { openGraph, site } from "@/lib/site";
 export function docMetadata(page: DocPageData): Metadata {
   const meta = { title: page.metaTitle, description: page.metaDescription };
   const hero = docImages[page.path]?.hero;
-  /* The top picture is 1200 x 628, the shape social cards want, so it doubles as the share image. */
+  /* The top picture doubles as the share image. */
   const share = hero ? [{ url: hero.src, width: hero.width, height: hero.height, alt: hero.alt }] : undefined;
   return {
     title: { absolute: page.metaTitle },
@@ -276,7 +276,7 @@ export function DocPage({ page }: { page: DocPageData }) {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-auto w-full rounded-lg border border-line"
+                  className="h-auto w-full rounded-lg border border-line lg:aspect-square lg:object-cover lg:object-[10%_50%]"
                 />
               ) : page.path === "/services" ? (
                 <div className="mx-auto max-w-[26rem]">
