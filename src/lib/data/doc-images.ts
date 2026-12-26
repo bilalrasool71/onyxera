@@ -6,7 +6,7 @@ export type DocImage = { src: string; width: number; height: number; alt: string
 export const docImages: Record<string, { hero: DocImage; sections: Record<string, DocImage> }> = {
   "/services": {
     "hero": {
-      "src": "/images/services/services/digital-services.webp",
+      "src": "/images/services/services/digital-services.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Digital Services – Onyxera Tech"
@@ -28,7 +28,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/software-application-development": {
     "hero": {
-      "src": "/images/services/software-application-development/software-application-development.webp",
+      "src": "/images/services/software-application-development/software-application-development.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Software Application Development – Onyxera Tech"
@@ -44,7 +44,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/software-application-development/web-development": {
     "hero": {
-      "src": "/images/services/web-development/web-development.webp",
+      "src": "/images/services/web-development/web-development.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Web Development – Onyxera Tech"
@@ -66,7 +66,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/software-application-development/mobile-app-development": {
     "hero": {
-      "src": "/images/services/mobile-app-development/mobile-app-development.webp",
+      "src": "/images/services/mobile-app-development/mobile-app-development.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Mobile app Development – Onyxera Tech"
@@ -88,7 +88,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/software-application-development/custom-software-development": {
     "hero": {
-      "src": "/images/services/custom-software-development/custom-software-development.webp",
+      "src": "/images/services/custom-software-development/custom-software-development.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Custom Software Development – Onyxera Tech"
@@ -104,7 +104,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/software-application-development/ecommerce-development": {
     "hero": {
-      "src": "/images/services/ecommerce-development/ecommerce-development.webp",
+      "src": "/images/services/ecommerce-development/ecommerce-development.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "eCommerce Development – Onyxera Tech"
@@ -126,7 +126,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/software-application-development/api-software-integration": {
     "hero": {
-      "src": "/images/services/api-software-integration/api-software-integration.webp",
+      "src": "/images/services/api-software-integration/api-software-integration.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "API Software Integration – Onyxera Tech"
@@ -142,7 +142,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/erp-crm-business-systems": {
     "hero": {
-      "src": "/images/services/erp-crm-business-systems/erp-crm-business-systems.webp",
+      "src": "/images/services/erp-crm-business-systems/erp-crm-business-systems.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "ERP CRM Business Systems – Onyxera Tech"
@@ -158,7 +158,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/erp-crm-business-systems/erp-implementation": {
     "hero": {
-      "src": "/images/services/erp-implementation/erp-implementation.webp",
+      "src": "/images/services/erp-implementation/erp-implementation.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "ERP Implementation – Onyxera Tech"
@@ -180,7 +180,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/erp-crm-business-systems/odoo-erp": {
     "hero": {
-      "src": "/images/services/odoo-erp/odoo-erp.webp",
+      "src": "/images/services/odoo-erp/odoo-erp.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Odoo ERP – Onyxera Tech"
@@ -196,7 +196,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/erp-crm-business-systems/frappe-erpnext": {
     "hero": {
-      "src": "/images/services/frappe-erpnext/frappe-erpnext.webp",
+      "src": "/images/services/frappe-erpnext/frappe-erpnext.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Frappe Erpnext – Onyxera Tech"
@@ -212,7 +212,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/erp-crm-business-systems/crm-solutions": {
     "hero": {
-      "src": "/images/services/crm-solutions/crm-solutions.webp",
+      "src": "/images/services/crm-solutions/crm-solutions.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "CRM Solutions – Onyxera Tech"
@@ -228,7 +228,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/erp-crm-business-systems/gohighlevel": {
     "hero": {
-      "src": "/images/services/gohighlevel/gohighlevel.webp",
+      "src": "/images/services/gohighlevel/gohighlevel.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "GoHighLevel – Onyxera Tech"
@@ -244,7 +244,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/erp-crm-business-systems/business-management-systems": {
     "hero": {
-      "src": "/images/services/business-management-systems/business-management-systems.webp",
+      "src": "/images/services/business-management-systems/business-management-systems.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Business Management Systems – Onyxera Tech"
@@ -260,7 +260,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/ai-automation-integration": {
     "hero": {
-      "src": "/images/services/ai-automation-integration/ai-automation-integration.webp",
+      "src": "/images/services/ai-automation-integration/ai-automation-integration.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "AI Automation Integration – Onyxera Tech"
@@ -276,7 +276,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/ai-automation-integration/ai-automation": {
     "hero": {
-      "src": "/images/services/ai-automation/ai-automation.webp",
+      "src": "/images/services/ai-automation/ai-automation.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "AI Automation – Onyxera Tech"
@@ -298,7 +298,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/ai-automation-integration/business-process-automation": {
     "hero": {
-      "src": "/images/services/business-process-automation/business-process-automation.webp",
+      "src": "/images/services/business-process-automation/business-process-automation.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Business Process Automation – Onyxera Tech"
@@ -314,7 +314,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/ai-automation-integration/rpa": {
     "hero": {
-      "src": "/images/services/rpa/robotic-process-automation.webp",
+      "src": "/images/services/rpa/robotic-process-automation.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Robotic Process Automation – Onyxera Tech"
@@ -330,7 +330,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/ai-automation-integration/workflow-automation": {
     "hero": {
-      "src": "/images/services/workflow-automation/workflow-automation.webp",
+      "src": "/images/services/workflow-automation/workflow-automation.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Workflow Automation – Onyxera Tech"
@@ -352,7 +352,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/ai-automation-integration/system-integration": {
     "hero": {
-      "src": "/images/services/system-integration/system-integration.webp",
+      "src": "/images/services/system-integration/system-integration.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "System Integration – Onyxera Tech"
@@ -368,7 +368,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/ai-automation-integration/customer-engagement-automation": {
     "hero": {
-      "src": "/images/services/customer-engagement-automation/customer-engagement-automation.webp",
+      "src": "/images/services/customer-engagement-automation/customer-engagement-automation.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Customer Engagement Automation – Onyxera Tech"
@@ -384,7 +384,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/seo-search-visibility": {
     "hero": {
-      "src": "/images/services/seo-search-visibility/seo-search-visibility.webp",
+      "src": "/images/services/seo-search-visibility/seo-search-visibility.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "SEO Search Visibility – Onyxera Tech"
@@ -400,7 +400,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/seo-search-visibility/technical-seo": {
     "hero": {
-      "src": "/images/services/technical-seo/technical-seo.webp",
+      "src": "/images/services/technical-seo/technical-seo.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Technical SEO – Onyxera Tech"
@@ -416,7 +416,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/seo-search-visibility/on-page-seo": {
     "hero": {
-      "src": "/images/services/on-page-seo/on-page-seo.webp",
+      "src": "/images/services/on-page-seo/on-page-seo.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "On Page SEO – Onyxera Tech"
@@ -432,7 +432,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/seo-search-visibility/off-page-seo": {
     "hero": {
-      "src": "/images/services/off-page-seo/off-page-seo.webp",
+      "src": "/images/services/off-page-seo/off-page-seo.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Off Page SEO – Onyxera Tech"
@@ -448,7 +448,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/seo-search-visibility/local-seo": {
     "hero": {
-      "src": "/images/services/local-seo/local-seo.webp",
+      "src": "/images/services/local-seo/local-seo.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Local SEO – Onyxera Tech"
@@ -470,7 +470,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/seo-search-visibility/ecommerce-seo": {
     "hero": {
-      "src": "/images/services/ecommerce-seo/ecommerce-seo.webp",
+      "src": "/images/services/ecommerce-seo/ecommerce-seo.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "eCommerce SEO – Onyxera Tech"
@@ -486,7 +486,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/seo-search-visibility/ai-seo-aeo-geo": {
     "hero": {
-      "src": "/images/services/ai-seo-aeo-geo/ai-seo-aeo-and-geo.webp",
+      "src": "/images/services/ai-seo-aeo-geo/ai-seo-aeo-and-geo.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "AI SEO, AEO & GEO – Onyxera Tech"
@@ -502,7 +502,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/seo-search-visibility/international-seo": {
     "hero": {
-      "src": "/images/services/international-seo/international-seo.webp",
+      "src": "/images/services/international-seo/international-seo.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "International SEO – Onyxera Tech"
@@ -518,7 +518,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/digital-marketing-growth": {
     "hero": {
-      "src": "/images/services/digital-marketing-growth/digital-marketing-growth.webp",
+      "src": "/images/services/digital-marketing-growth/digital-marketing-growth.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Digital Marketing Growth – Onyxera Tech"
@@ -534,7 +534,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/digital-marketing-growth/paid-advertising": {
     "hero": {
-      "src": "/images/services/paid-advertising/paid-advertising.webp",
+      "src": "/images/services/paid-advertising/paid-advertising.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Paid Advertising – Onyxera Tech"
@@ -556,7 +556,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/digital-marketing-growth/social-media-marketing": {
     "hero": {
-      "src": "/images/services/social-media-marketing/social-media-marketing.webp",
+      "src": "/images/services/social-media-marketing/social-media-marketing.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Social Media Marketing – Onyxera Tech"
@@ -572,7 +572,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/digital-marketing-growth/content-marketing": {
     "hero": {
-      "src": "/images/services/content-marketing/content-marketing.webp",
+      "src": "/images/services/content-marketing/content-marketing.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Content Marketing – Onyxera Tech"
@@ -588,7 +588,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/digital-marketing-growth/email-sms-marketing": {
     "hero": {
-      "src": "/images/services/email-sms-marketing/email-sms-marketing.webp",
+      "src": "/images/services/email-sms-marketing/email-sms-marketing.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Email SMS Marketing – Onyxera Tech"
@@ -610,7 +610,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/digital-marketing-growth/conversion-rate-optimization": {
     "hero": {
-      "src": "/images/services/conversion-rate-optimization/conversion-rate-optimization.webp",
+      "src": "/images/services/conversion-rate-optimization/conversion-rate-optimization.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Conversion Rate Optimization – Onyxera Tech"
@@ -626,7 +626,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/digital-marketing-growth/performance-marketing": {
     "hero": {
-      "src": "/images/services/performance-marketing/performance-marketing.webp",
+      "src": "/images/services/performance-marketing/performance-marketing.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Performance Marketing – Onyxera Tech"
@@ -642,7 +642,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/cybersecurity-data-protection": {
     "hero": {
-      "src": "/images/services/cybersecurity-data-protection/cybersecurity-data-protection.webp",
+      "src": "/images/services/cybersecurity-data-protection/cybersecurity-data-protection.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Cybersecurity Data Protection – Onyxera Tech"
@@ -658,7 +658,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/cybersecurity-data-protection/security-assessment": {
     "hero": {
-      "src": "/images/services/security-assessment/security-assessment.webp",
+      "src": "/images/services/security-assessment/security-assessment.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Security Assessment – Onyxera Tech"
@@ -674,7 +674,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/cybersecurity-data-protection/penetration-testing": {
     "hero": {
-      "src": "/images/services/penetration-testing/penetration-testing.webp",
+      "src": "/images/services/penetration-testing/penetration-testing.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Penetration Testing – Onyxera Tech"
@@ -690,7 +690,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/cybersecurity-data-protection/application-security": {
     "hero": {
-      "src": "/images/services/application-security/application-security.webp",
+      "src": "/images/services/application-security/application-security.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Application Security – Onyxera Tech"
@@ -706,7 +706,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/cybersecurity-data-protection/cloud-security": {
     "hero": {
-      "src": "/images/services/cloud-security/cloud-security.webp",
+      "src": "/images/services/cloud-security/cloud-security.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Cloud Security – Onyxera Tech"
@@ -722,7 +722,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/cybersecurity-data-protection/identity-access-management": {
     "hero": {
-      "src": "/images/services/identity-access-management/identity-access-management.webp",
+      "src": "/images/services/identity-access-management/identity-access-management.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Identity Access Management – Onyxera Tech"
@@ -738,7 +738,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/cybersecurity-data-protection/governance-compliance": {
     "hero": {
-      "src": "/images/services/governance-compliance/governance-compliance.webp",
+      "src": "/images/services/governance-compliance/governance-compliance.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Governance Compliance – Onyxera Tech"
@@ -754,7 +754,7 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
   },
   "/services/cybersecurity-data-protection/monitoring-incident-response": {
     "hero": {
-      "src": "/images/services/monitoring-incident-response/monitoring-incident-response.webp",
+      "src": "/images/services/monitoring-incident-response/monitoring-incident-response.webp?v=2",
       "width": 1200,
       "height": 960,
       "alt": "Monitoring Incident Response – Onyxera Tech"
@@ -779,217 +779,217 @@ export const docImages: Record<string, { hero: DocImage; sections: Record<string
 /** The thumbnail a card gets, keyed by the page it links to. */
 export const cardImages: Record<string, { src: string; width: number; height: number }> = {
   "/services/software-application-development/web-development": {
-    "src": "/images/services/cards/web-development.webp",
+    "src": "/images/services/cards/web-development.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/software-application-development/mobile-app-development": {
-    "src": "/images/services/cards/mobile-app-development.webp",
+    "src": "/images/services/cards/mobile-app-development.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/software-application-development/custom-software-development": {
-    "src": "/images/services/cards/custom-software-development.webp",
+    "src": "/images/services/cards/custom-software-development.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/software-application-development/ecommerce-development": {
-    "src": "/images/services/cards/ecommerce-development.webp",
+    "src": "/images/services/cards/ecommerce-development.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/software-application-development/api-software-integration": {
-    "src": "/images/services/cards/api-software-integration.webp",
+    "src": "/images/services/cards/api-software-integration.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/erp-crm-business-systems/erp-implementation": {
-    "src": "/images/services/cards/erp-implementation.webp",
+    "src": "/images/services/cards/erp-implementation.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/erp-crm-business-systems/odoo-erp": {
-    "src": "/images/services/cards/odoo-erp.webp",
+    "src": "/images/services/cards/odoo-erp.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/erp-crm-business-systems/frappe-erpnext": {
-    "src": "/images/services/cards/frappe-erpnext.webp",
+    "src": "/images/services/cards/frappe-erpnext.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/erp-crm-business-systems/crm-solutions": {
-    "src": "/images/services/cards/crm-solutions.webp",
+    "src": "/images/services/cards/crm-solutions.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/erp-crm-business-systems/gohighlevel": {
-    "src": "/images/services/cards/gohighlevel-crm.webp",
+    "src": "/images/services/cards/gohighlevel-crm.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/erp-crm-business-systems/business-management-systems": {
-    "src": "/images/services/cards/business-management-systems.webp",
+    "src": "/images/services/cards/business-management-systems.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/ai-automation-integration/ai-automation": {
-    "src": "/images/services/cards/ai-automation.webp",
+    "src": "/images/services/cards/ai-automation.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/ai-automation-integration/business-process-automation": {
-    "src": "/images/services/cards/business-process-automation.webp",
+    "src": "/images/services/cards/business-process-automation.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/ai-automation-integration/rpa": {
-    "src": "/images/services/cards/robotic-process-automation.webp",
+    "src": "/images/services/cards/robotic-process-automation.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/ai-automation-integration/workflow-automation": {
-    "src": "/images/services/cards/workflow-automation.webp",
+    "src": "/images/services/cards/workflow-automation.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/ai-automation-integration/system-integration": {
-    "src": "/images/services/cards/system-integration.webp",
+    "src": "/images/services/cards/system-integration.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/ai-automation-integration/customer-engagement-automation": {
-    "src": "/images/services/cards/customer-engagement-automation.webp",
+    "src": "/images/services/cards/customer-engagement-automation.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/seo-search-visibility/technical-seo": {
-    "src": "/images/services/cards/technical-seo.webp",
+    "src": "/images/services/cards/technical-seo.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/seo-search-visibility/on-page-seo": {
-    "src": "/images/services/cards/on-page-seo.webp",
+    "src": "/images/services/cards/on-page-seo.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/seo-search-visibility/off-page-seo": {
-    "src": "/images/services/cards/off-page-seo.webp",
+    "src": "/images/services/cards/off-page-seo.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/seo-search-visibility/local-seo": {
-    "src": "/images/services/cards/local-seo.webp",
+    "src": "/images/services/cards/local-seo.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/seo-search-visibility/ecommerce-seo": {
-    "src": "/images/services/cards/ecommerce-seo.webp",
+    "src": "/images/services/cards/ecommerce-seo.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/seo-search-visibility/ai-seo-aeo-geo": {
-    "src": "/images/services/cards/ai-seo-and-aeo-geo.webp",
+    "src": "/images/services/cards/ai-seo-and-aeo-geo.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/seo-search-visibility/international-seo": {
-    "src": "/images/services/cards/international-seo.webp",
+    "src": "/images/services/cards/international-seo.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/digital-marketing-growth/paid-advertising": {
-    "src": "/images/services/cards/paid-advertising.webp",
+    "src": "/images/services/cards/paid-advertising.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/digital-marketing-growth/social-media-marketing": {
-    "src": "/images/services/cards/social-media-marketing.webp",
+    "src": "/images/services/cards/social-media-marketing.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/digital-marketing-growth/content-marketing": {
-    "src": "/images/services/cards/content-marketing.webp",
+    "src": "/images/services/cards/content-marketing.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/digital-marketing-growth/email-sms-marketing": {
-    "src": "/images/services/cards/email-sms-marketing.webp",
+    "src": "/images/services/cards/email-sms-marketing.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/digital-marketing-growth/conversion-rate-optimization": {
-    "src": "/images/services/cards/conversion-rate-optimisation.webp",
+    "src": "/images/services/cards/conversion-rate-optimisation.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/digital-marketing-growth/performance-marketing": {
-    "src": "/images/services/cards/performance-marketing.webp",
+    "src": "/images/services/cards/performance-marketing.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/cybersecurity-data-protection/security-assessment": {
-    "src": "/images/services/cards/security-risk-assessment.webp",
+    "src": "/images/services/cards/security-risk-assessment.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/cybersecurity-data-protection/penetration-testing": {
-    "src": "/images/services/cards/penetration-testing.webp",
+    "src": "/images/services/cards/penetration-testing.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/cybersecurity-data-protection/application-security": {
-    "src": "/images/services/cards/application-security.webp",
+    "src": "/images/services/cards/application-security.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/cybersecurity-data-protection/cloud-security": {
-    "src": "/images/services/cards/cloud-security.webp",
+    "src": "/images/services/cards/cloud-security.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/cybersecurity-data-protection/identity-access-management": {
-    "src": "/images/services/cards/identity-access-management.webp",
+    "src": "/images/services/cards/identity-access-management.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/cybersecurity-data-protection/governance-compliance": {
-    "src": "/images/services/cards/governance-compliance.webp",
+    "src": "/images/services/cards/governance-compliance.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/cybersecurity-data-protection/monitoring-incident-response": {
-    "src": "/images/services/cards/monitoring-incident-response.webp",
+    "src": "/images/services/cards/monitoring-incident-response.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/software-application-development": {
-    "src": "/images/services/cards/software-application-development.webp",
+    "src": "/images/services/cards/software-application-development.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/erp-crm-business-systems": {
-    "src": "/images/services/cards/erp-crm-business-systems.webp",
+    "src": "/images/services/cards/erp-crm-business-systems.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/ai-automation-integration": {
-    "src": "/images/services/cards/ai-automation-integration.webp",
+    "src": "/images/services/cards/ai-automation-integration.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/seo-search-visibility": {
-    "src": "/images/services/cards/seo-and-ai-search-visibility.webp",
+    "src": "/images/services/cards/seo-and-ai-search-visibility.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/digital-marketing-growth": {
-    "src": "/images/services/cards/digital-marketing-growth.webp",
+    "src": "/images/services/cards/digital-marketing-growth.webp?v=2",
     "width": 640,
     "height": 480
   },
   "/services/cybersecurity-data-protection": {
-    "src": "/images/services/cards/cybersecurity-data-protection.webp",
+    "src": "/images/services/cards/cybersecurity-data-protection.webp?v=2",
     "width": 640,
     "height": 480
   }
