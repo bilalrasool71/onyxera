@@ -71,6 +71,8 @@ export const metadata: Metadata = {
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
   },
+  /* Pinterest domain verification; renders as <meta name="p:domain_verify">. */
+  verification: { other: { "p:domain_verify": "c8d785f20c9cb42ca901f1f739e74012" } },
   /* No `robots` key on purpose. index/follow is already the crawler default, so
      the tag added nothing — but it was inherited by the not-found page and
      landed after that page's own `noindex`, giving every 404 two contradictory
